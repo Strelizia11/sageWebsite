@@ -117,7 +117,7 @@ export const publicModules = {
 } as const;
 export const positions = [
   "President",
-  "Vice President",
+  "Executive Vice President",
   "Secretary",
   "Sub-Secretary",
   "VP for Projects and Development",

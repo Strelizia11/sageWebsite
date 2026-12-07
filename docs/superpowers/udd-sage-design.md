@@ -46,7 +46,7 @@ All dates and times display in Asia/Manila. Store timestamps with time zone; use
 The eight core positions, in display order, are:
 
 1. President
-2. Vice President
+2. Executive Vice President
 3. Secretary
 4. Sub-Secretary
 5. VP for Projects and Development
