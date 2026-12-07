@@ -17,6 +17,16 @@ insert into public.admin_users(user_id)
 values ('REPLACE_WITH_THE_AUTH_USER_UUID');
 ```
 
+On a fresh install (no academic term marked current yet) that account can sign in and set up the current term, people and officer assignments. From then on, **only current-term executives** (the eight officer positions) have admin access, including media uploads. Link each executive's login to their person record:
+
+```sql
+insert into public.admin_users(user_id, person_id)
+values ('AUTH_USER_UUID', (select id from public.people where name = 'Exact Officer Name'))
+on conflict (user_id) do update set person_id = excluded.person_id;
+```
+
+An allowlisted account that is not linked, or whose person holds no officer position in the current term (committee co-heads and members included), cannot sign in to the dashboard. At turnover, assign the incoming officers to the new term, link their accounts, and then mark the new term as current. The site blocks a signed-in executive from switching terms or removing their own assignment in a way that locks themselves out; the SQL Editor can always fix access.
+
 The UI does not grant administrator access. Repeat this deliberate allowlist step for each authorized administrator. Removing the allowlist entry immediately removes content permissions, even if the user remains signed in. Do not share credentials.
 
 Configure Supabase email delivery before relying on invitations/password recovery. Test recovery on the final domain.

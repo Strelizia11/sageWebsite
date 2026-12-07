@@ -55,12 +55,13 @@ export async function requireAdmin() {
   } = await db.auth.getUser();
   if (error || !user)
     throw new Error("Your session expired. Sign in again, then retry.");
-  const { data } = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!data) throw new Error("Administrator access required.");
+  // Same rule the database enforces: allowlisted AND a current-term executive.
+  const { data: isAdmin, error: checkError } = await db.rpc("is_admin");
+  if (checkError) throw new Error("Could not verify administrator access.");
+  if (!isAdmin)
+    throw new Error(
+      "Administrator access is limited to current executive officers.",
+    );
   return { db, user };
 }
 export async function requireAdminPage() {
