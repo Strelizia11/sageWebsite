@@ -133,19 +133,21 @@ export const publicModules = {
     description: "Come together. Get involved. Make a difference.",
   },
 } as const;
+// In the organization's order; ids match the positions and committees tables.
 export const positions = [
-  "President",
-  "Executive Vice President",
-  "Secretary",
-  "Sub-Secretary",
-  "VP for Projects and Development",
-  "VP for Finance",
-  "VP for Graphics and Media Information",
-  "VP for Internal and External Affairs",
+  { id: 1, name: "President" },
+  { id: 2, name: "Executive Vice President" },
+  { id: 3, name: "Secretary" },
+  { id: 4, name: "Sub-Secretary" },
+  { id: 7, name: "VP for Information and Graphics" },
+  { id: 6, name: "VP for Business and Finance" },
+  { id: 8, name: "VP for Internal and External Affairs" },
+  { id: 5, name: "VP for Projects and Development" },
 ];
+/** `position` is the VP office that heads the committee. */
 export const committees = [
-  "Projects and Development",
-  "Finance",
-  "Graphics and Media Information",
-  "Internal and External Affairs",
+  { id: 3, position: 7, name: "Information and Graphics" },
+  { id: 2, position: 6, name: "Business and Finance" },
+  { id: 4, position: 8, name: "Internal and External Affairs" },
+  { id: 1, position: 5, name: "Projects and Development" },
 ];

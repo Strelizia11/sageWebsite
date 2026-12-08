@@ -7,7 +7,18 @@ import {
   safeReturnPath,
   validateUpload,
   validateSignature,
+  positions,
+  committees,
 } from "../../src/lib/domain";
+describe("organization structure", () => {
+  it("heads each committee with the VP office named after it", () => {
+    for (const c of committees)
+      expect(positions.find((p) => p.id === c.position)?.name).toBe(
+        `VP for ${c.name}`,
+      );
+    expect(new Set(positions.map((p) => p.id)).size).toBe(8);
+  });
+});
 describe("public filters and local dates", () => {
   it("normalizes malformed pages", () => {
     for (const value of ["-1", "abc", undefined, "1.5"])

@@ -189,6 +189,8 @@ PHONE 390 px - menu open
 
 ### 8.1 Homepage
 
+> **Superseded on 2026-12-08.** The user chose a scroll journey through the seal's pen for the homepage. The hero, tiles and seal described below are the earlier design. The built page is `src/app/(public)/page.tsx`, with `src/components/pen-journey.tsx` and `src/components/ink-mark.tsx`. The job below still applies, and so does the rule that empty sections are hidden. The "On this site" guide was dropped.
+
 **Job:** show that this is the official UDD-SAGE site and what is happening now.
 
 **Order:**
@@ -619,6 +621,8 @@ PHONE - admin editor
 
 The rules: motion is feedback or orientation, never decoration. Nothing moves because the page scrolled. Everything finishes in under 300 ms except the hero entrance (with the pen), sheets and the ring. One easing family is used throughout.
 
+> **Homepage exception (2026-12-08).** The user chose a scroll-driven homepage hero. As the visitor scrolls, the view zooms through the pen's nib and the headline parts: sideways on wide screens, up and down on tall ones. Then a gold ink line draws down to a star at each section, and each star lights once (250 ms, `--dur-reveal`). This replaces the hero entrance, pen and ring rows below. Under reduced motion the hero is one still screen and the stars only fade.
+
 **Tokens:**
 - `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for entering and hover.
 - `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for movement on screen.
@@ -686,7 +690,7 @@ The rules, from Taste:
 | Empty examinations | pop-up "No schedule announced yet" | inline panel: "No examination schedule has been announced yet." |
 | Page titles | a gold full stop added to every title | removed |
 
-The Playwright test in `tests/e2e/public.spec.ts` looked for the "View examinations" link. It now looks for "See exam schedules". Its ring check still holds, because the ring still runs `seal-ripple-out` on the first view.
+The Playwright test in `tests/e2e/public.spec.ts` looked for the "View examinations" link, then for "See exam schedules". Since the pen journey it checks the examination tile's link instead. The ring check went with the ring.
 
 ## 12. Images
 
@@ -702,7 +706,7 @@ Each phase ships on its own, and none of them changes routes, authentication, au
 
 1. **Foundations.** One token block (remove the duplicate `:root` values in `globals.css`), the type scale, motion tokens, the new reduced-motion rule, focus and tap sizes, and phone-first queries for new work. Remove the top strip and make the header sticky. Files: `src/app/globals.css`, `src/app/academic.css`, `src/components/header.tsx`.
 2. **Navigation and footer.** Grouped full-screen menu, desktop order, footer columns. Files: `src/components/header.tsx`, `src/app/(public)/layout.tsx`.
-3. **Homepage** (built 2026-12-08, ahead of phase 2). Hero with status tiles and the pen, the ring playing once, announcement bar, section order and the rules for hiding empty sections. Files: `src/app/(public)/page.tsx`, `src/components/pen-rule.tsx`, `src/components/hero-entrance.tsx`, `src/components/ui.tsx`, `src/lib/data.ts`, `src/app/academic.css`, `src/app/globals.css`, `tests/e2e/home.spec.ts`.
+3. **Homepage** (built 2026-12-08, ahead of phase 2, then rebuilt the same day as the pen journey). Pen hero scrubbed by the scroll, ink line with stars, announcement bar, glance tiles, section order and the rules for hiding empty sections. Files: `src/app/(public)/page.tsx`, `src/components/pen-journey.tsx`, `src/components/ink-mark.tsx`, `src/lib/data.ts`, `src/app/academic.css`, `src/app/globals.css`, `tests/e2e/home.spec.ts`, `tests/e2e/public.spec.ts`.
 4. **Listings.** Segmented controls, phone filter sheet, chips, date-led rows, inline empty states (delete `src/components/schedule-notice.tsx`) and `loading.tsx` skeletons. Files: `src/app/(public)/[section]/page.tsx`, `src/components/ui.tsx`, one new filter-sheet component.
 5. **Detail pages.** Key-facts panel, download rows, cancelled and archived notices, print styles. File: `src/app/(public)/[section]/[slug]/page.tsx`.
 6. **People.** Officers and members layouts, avatars, vacant states, department and batch selects. Files: `src/app/(public)/officers/page.tsx`, `src/app/(public)/members/page.tsx`, `src/lib/data.ts`.

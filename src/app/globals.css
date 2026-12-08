@@ -132,12 +132,6 @@ a svg {
   background: #e3c176;
   color: var(--navy);
 }
-.hero-secondary {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 12px;
-}
 .section-title {
   display: flex;
   align-items: end;

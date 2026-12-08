@@ -57,8 +57,8 @@ export default async function Officers({
           )}
         </div>
         <div className="people-grid officers-grid">
-          {positions.map((title, i) => {
-            const p = person(i + 1);
+          {positions.map(({ id, name: title }, i) => {
+            const p = person(id);
             return (
               <div key={title} className="person-card">
                 <span className="office-number">0{i + 1}</span>
@@ -82,15 +82,15 @@ export default async function Officers({
           <p className="eyebrow">WORKING TOGETHER</p>
           <h2>Our committees</h2>
           <div className="committee-grid">
-            {committees.map((name, i) => {
-              const head = person(i + 5);
+            {committees.map(({ id, position, name }, i) => {
+              const head = person(position);
               const co = people.find(
                 (p) =>
                   p.id ===
                   memberships.find(
                     (m) =>
                       m.term_id === term?.id &&
-                      m.committee_id === i + 1 &&
+                      m.committee_id === id &&
                       m.role === "co_head",
                   )?.person_id,
               );
@@ -101,7 +101,7 @@ export default async function Officers({
                   <dl>
                     <dt>COMMITTEE HEAD</dt>
                     <dd>{head?.name || "Position vacant"}</dd>
-                    <dt>CO-HEAD</dt>
+                    <dt>ASSISTANT HEAD</dt>
                     <dd>{co?.name || "Position vacant"}</dd>
                   </dl>
                 </div>

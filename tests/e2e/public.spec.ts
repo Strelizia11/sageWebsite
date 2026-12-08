@@ -1,19 +1,4 @@
 import { test, expect } from "@playwright/test";
-test("seal ripples have no controls and respect reduced motion", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.locator(".seal-orbit").getByRole("button")).toHaveCount(0);
-  await expect(page.locator(".seal-ripple").first()).toHaveCSS(
-    "animation-name",
-    "seal-ripple-out",
-  );
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".seal-ripple").first()).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-});
 
 test("academic homepage keeps identity and examination access usable at every size", async ({
   page,
@@ -22,12 +7,12 @@ test("academic homepage keeps identity and examination access usable at every si
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(
-      page.getByRole("img", { name: /official seal/ }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "See exam schedules" }),
-    ).toHaveAttribute("href", "/examinations");
+    // The seal appears in the header only; the hero shows the pen from it.
+    await expect(page.getByRole("img", { name: "UDD-SAGE seal" })).toBeVisible();
+    await expect(page.locator(".tile-exam")).toHaveAttribute(
+      "href",
+      /^\/examinations(\/|$)/,
+    );
     expect(
       await page.locator("body").evaluate((el) => el.scrollWidth),
     ).toBeLessThanOrEqual(width);

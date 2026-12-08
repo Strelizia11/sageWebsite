@@ -1,5 +1,6 @@
 import { list, rows, type Params } from "@/lib/data";
 import { Heading, Empty, Pagination } from "@/components/ui";
+import { positions, committees } from "@/lib/domain";
 export const metadata = { title: "Member directory" };
 export default async function Members({
   searchParams,
@@ -7,9 +8,9 @@ export default async function Members({
   searchParams: Promise<Params>;
 }) {
   const p = await searchParams;
-  const [data, committees, memberships, terms] = await Promise.all([
+  const [data, assignments, memberships, terms] = await Promise.all([
     list("people", p),
-    rows("committees"),
+    rows("officer_assignments"),
     rows("committee_memberships"),
     rows("academic_terms"),
   ]);
@@ -70,6 +71,17 @@ export default async function Members({
                 <h3>{p.name}</h3>
                 <p>{String(p.department || "")}</p>
                 <small>{String(p.batch || "")}</small>
+                {assignments
+                  .filter(
+                    (a) => a.person_id === p.id && a.term_id === current?.id,
+                  )
+                  .map((a) => (
+                    <p key={a.id}>
+                      <span className="pill">
+                        {positions.find((x) => x.id === a.position_id)?.name}
+                      </span>
+                    </p>
+                  ))}
                 {memberships
                   .filter(
                     (m) => m.person_id === p.id && m.term_id === current?.id,
@@ -78,6 +90,7 @@ export default async function Members({
                     <p key={m.id}>
                       <span className="pill">
                         {committees.find((c) => c.id === m.committee_id)?.name}
+                        {m.role === "co_head" && " · Assistant Head"}
                       </span>
                     </p>
                   ))}

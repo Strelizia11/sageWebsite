@@ -1,6 +1,6 @@
 import "server-only";
 import { publicDB } from "./supabase/server";
-import { FULL_NAME, type Row, parsePage, loadPage } from "./domain";
+import { FULL_NAME, type Row, parsePage, loadPage, committees } from "./domain";
 import { homeQuery, relatedQuery } from "./public-queries";
 export async function homepage(
   kind: "featured" | "announcements" | "examination",
@@ -48,15 +48,25 @@ export async function list(
   if (table === "people") {
     if (p.department) q = q.eq("department", p.department);
     if (p.batch) q = q.eq("batch", p.batch);
-    if (p.committee) {
-      const { data: members, error } = await db
-        .from("committee_memberships")
-        .select("person_id")
-        .eq("committee_id", p.committee);
-      if (error) throw error;
+    const committee = committees.find((c) => String(c.id) === p.committee);
+    if (committee) {
+      // A committee's people are its members and the VP who heads it.
+      const [members, heads] = await Promise.all([
+        db
+          .from("committee_memberships")
+          .select("person_id")
+          .eq("committee_id", committee.id),
+        db
+          .from("officer_assignments")
+          .select("person_id")
+          .eq("position_id", committee.position),
+      ]);
+      if (members.error || heads.error) throw members.error || heads.error;
       q = q.in(
         "id",
-        (members || []).map((m) => m.person_id),
+        [...(members.data || []), ...(heads.data || [])].map(
+          (m) => m.person_id,
+        ),
       );
     }
   }

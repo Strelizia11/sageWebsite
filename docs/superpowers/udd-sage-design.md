@@ -49,19 +49,19 @@ The eight core positions, in display order, are:
 2. Executive Vice President
 3. Secretary
 4. Sub-Secretary
-5. VP for Projects and Development
-6. VP for Finance
-7. VP for Graphics and Media Information
-8. VP for Internal and External Affairs
+5. VP for Information and Graphics
+6. VP for Business and Finance
+7. VP for Internal and External Affairs
+8. VP for Projects and Development
 
 The four committees are:
 
 | Committee | Head derived from core office | Additional leadership |
 |---|---|---|
-| Projects and Development | VP for Projects and Development | One co-head per academic term |
-| Finance | VP for Finance | One co-head per academic term |
-| Graphics and Media Information | VP for Graphics and Media Information | One co-head per academic term |
-| Internal and External Affairs | VP for Internal and External Affairs | One co-head per academic term |
+| Information and Graphics | VP for Information and Graphics | One co-head (Assistant Head) per academic term |
+| Business and Finance | VP for Business and Finance | One co-head (Assistant Head) per academic term |
+| Internal and External Affairs | VP for Internal and External Affairs | One co-head (Assistant Head) per academic term |
+| Projects and Development | VP for Projects and Development | One co-head (Assistant Head) per academic term |
 
 People have one profile; office assignments and committee memberships refer to that profile. Core office assignments are unique by term and position. Co-head assignments are unique by term and committee. Committee heads are derived from VP assignments and are not independently editable. A committee may have many members. A person cannot be head and co-head of the same committee in the same term.
 

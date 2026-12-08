@@ -8,7 +8,7 @@ Sign in at `/admin/login` with your provisioned administrator account.
 2. Create an **Academic term** and designate it current.
 3. Add people under **Members**, upload their photos and publish their profiles.
 4. Assign the eight **Core officers** for that term.
-5. Under **Committees**, assign one co-head and any members. The corresponding VP automatically appears as the head. A head cannot also be that committee's co-head.
+5. Under **Committees**, assign one co-head (shown on the site as Assistant Head) and any members. The corresponding VP automatically appears as the head. A head cannot also be that committee's co-head.
 
 Vacant positions stay visible as vacant. Changing the current term preserves historical assignments. A member with historical references cannot be deleted; use archived status instead.
 
