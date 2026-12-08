@@ -24,7 +24,6 @@ export function PenJourney() {
     const pen = get<SVGSVGElement>(".pen-hero");
     const line = get<HTMLElement>(".pen-far-line");
     const eyebrow = get<HTMLElement>(".hero-eyebrow");
-    const cue = get<HTMLElement>(".hero-cue");
     const [left, right] = track.querySelectorAll<HTMLElement>(".hero-title > span");
     const segments = [...page.querySelectorAll<HTMLElement>('[data-ink="segment"]')];
     const stars = [...page.querySelectorAll<SVGElement>('[data-ink="star"]')];
@@ -74,7 +73,7 @@ export function PenJourney() {
         right.style.transform = move(1);
         eyebrow.style.transform = tall ? move(-1) : "";
         left.style.opacity = right.style.opacity = String(1 - door);
-        eyebrow.style.opacity = cue.style.opacity = String(1 - clamp(p / 0.15, 0, 1));
+        eyebrow.style.opacity = String(1 - clamp(p / 0.15, 0, 1));
         segments.forEach((el, i) => {
           el.style.transform = `scaleY(${drawn[i]})`;
         });
@@ -89,7 +88,7 @@ export function PenJourney() {
     };
     // Turning reduced motion on mid-visit hands everything back to the still layout.
     const reset = () => {
-      for (const el of [left, right, eyebrow, cue, line, ...segments]) {
+      for (const el of [left, right, eyebrow, line, ...segments]) {
         el.style.transform = "";
         el.style.opacity = "";
       }
@@ -141,9 +140,6 @@ export function PenJourney() {
             Tomorrow.
           </span>
         </h1>
-        <p className="hero-cue" aria-hidden="true">
-          Scroll to Enter
-        </p>
       </div>
     </section>
   );
