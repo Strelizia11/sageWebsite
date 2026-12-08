@@ -1,6 +1,6 @@
 import "server-only";
 import { publicDB } from "./supabase/server";
-import { FULL_NAME, type Row, parsePage } from "./domain";
+import { FULL_NAME, type Row, parsePage, loadPage } from "./domain";
 import { homeQuery, relatedQuery } from "./public-queries";
 export async function homepage(
   kind: "featured" | "announcements" | "examination",
@@ -85,13 +85,20 @@ export async function list(
       : p.period === "upcoming"
         ? "starts_at"
         : "published_at";
-  const { data, error, count } = await q
-    .order(sort, { ascending: table === "people" || p.period === "upcoming" })
-    .order("id")
-    .range((page - 1) * 12, page * 12 - 1);
+  const {
+    data,
+    error,
+    count,
+    page: shown,
+  } = await loadPage(
+    q
+      .order(sort, { ascending: table === "people" || p.period === "upcoming" })
+      .order("id"),
+    page,
+  );
   if (error)
     throw new Error("Unable to load this directory. Please try again.");
-  return { items: (data || []) as Row[], total: count || 0, page };
+  return { items: (data || []) as Row[], total: count || 0, page: shown };
 }
 export async function detail(table: string, slug: string) {
   const db = publicDB();

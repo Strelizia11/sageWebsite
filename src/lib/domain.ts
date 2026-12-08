@@ -4,6 +4,24 @@ export function parsePage(v: unknown) {
   const n = Number(v);
   return Number.isSafeInteger(n) && n > 0 && n < 100000 ? n : 1;
 }
+/** Loads one page of 12 rows; a page past the end loads the last page instead. */
+export async function loadPage<
+  R extends { error: { code?: string } | null; count: number | null },
+>(query: { range(from: number, to: number): PromiseLike<R> }, page: number) {
+  // Awaiting the query again sends it again, with the new range.
+  const at = async (n: number) => ({
+    ...(await query.range((n - 1) * 12, n * 12 - 1)),
+    page: n,
+  });
+  const result = await at(page);
+  // Past the end PostgREST returns no rows, or PGRST103 (and no count)
+  // once the offset passes the row count.
+  const counted = result.error?.code === "PGRST103" ? await at(1) : result;
+  if (counted.error || counted.count === null) return counted;
+  const last = Math.max(1, Math.ceil(counted.count / 12));
+  if (page <= last) return result;
+  return counted.page === last ? counted : at(last);
+}
 export function formatManilaDate(iso?: string | null) {
   return iso
     ? new Intl.DateTimeFormat("en-US", {
