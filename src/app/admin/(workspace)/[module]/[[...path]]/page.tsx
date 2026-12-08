@@ -5,6 +5,7 @@ import { modules, type Table } from "@/lib/schema";
 import {
   type Row,
   parsePage,
+  loadPage,
   formatManilaDate,
   formatTime,
 } from "@/lib/domain";
@@ -131,7 +132,6 @@ export default async function ModulePage({
     );
   }
   const p = await searchParams;
-  const page = parsePage(p.page);
   let q = db.from(table).select("*", { count: "exact" });
   const hasStatus = cfg.fields.some((f) => f.key === "status");
   if (hasStatus && ["draft", "published", "archived"].includes(p.status || ""))
@@ -143,9 +143,10 @@ export default async function ModulePage({
       cfg.fields.some((f) => f.key === "title") ? "title" : "name",
       `%${p.q.slice(0, 100).replace(/[%_\\]/g, "")}%`,
     );
-  const { data, error, count } = await q
-    .order("updated_at", { ascending: false })
-    .range((page - 1) * 12, page * 12 - 1);
+  const { data, error, count, page } = await loadPage(
+    q.order("updated_at", { ascending: false }),
+    parsePage(p.page),
+  );
   if (error) throw error;
   const relationEntries = await Promise.all(
     [
