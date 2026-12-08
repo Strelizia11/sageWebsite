@@ -12,12 +12,16 @@ const links = [
   ["/results", "Results"],
   ["/activities", "Activities"],
 ];
+// Matches the 1024 px desktop range in academic.css, where the menu button gives way to the full row.
+const DESKTOP = "(min-width: 1024px)";
 export function Header({ logo = "/udd-sage-logo.png" }: { logo?: string }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const path = usePathname();
+  const current = (href: string) =>
+    path === href || path.startsWith(`${href}/`) ? "page" : undefined;
   useEffect(() => {
     if (!open) return;
     navRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
@@ -28,88 +32,78 @@ export function Header({ logo = "/udd-sage-logo.png" }: { logo?: string }) {
       )
         setOpen(false);
     };
-    const resize = () => {
-      if (window.innerWidth > 950) setOpen(false);
+    const desktop = window.matchMedia(DESKTOP);
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
     };
     document.addEventListener("pointerdown", dismiss);
-    window.addEventListener("resize", resize);
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
       document.removeEventListener("pointerdown", dismiss);
-      window.removeEventListener("resize", resize);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [open]);
   return (
-    <>
-      <div className="topline">
-        <span>UNIVERSIDAD DE DAGUPAN</span>
-        <span>Scholarship. Leadership. Service.</span>
-      </div>
-      <header
-        className="header"
-        ref={headerRef}
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && open) {
-            setOpen(false);
-            toggleRef.current?.focus();
-          }
-        }}
-        onBlur={(event) => {
-          if (
-            event.relatedTarget instanceof Node &&
-            !event.currentTarget.contains(event.relatedTarget)
-          )
-            setOpen(false);
-        }}
+    <header
+      className="header"
+      ref={headerRef}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setOpen(false);
+      }}
+    >
+      <Link href="/" className="brand" aria-label="UDD-SAGE home">
+        <img src={logo} alt="UDD-SAGE seal" width="40" height="40" />
+        <span>
+          UDD<span className="brand-divider">/</span>SAGE
+          <small>SCHOLARS’ ASSOCIATION</small>
+        </span>
+      </Link>
+      <button
+        className="menu-button"
+        type="button"
+        ref={toggleRef}
+        aria-controls="main-navigation"
+        aria-expanded={open}
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        onClick={() => setOpen(!open)}
       >
-        <Link href="/" className="brand" aria-label="UDD-SAGE home">
-          <img src={logo} alt="UDD-SAGE seal" width="48" height="48" />
-          <span>
-            UDD<span className="brand-divider">/</span>SAGE
-            <small>SCHOLARS’ ASSOCIATION</small>
-          </span>
-        </Link>
-        <button
-          className="menu-button"
-          type="button"
-          ref={toggleRef}
-          aria-controls="main-navigation"
-          aria-expanded={open}
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav
-          ref={navRef}
-          id="main-navigation"
-          aria-label="Main navigation"
-          className={open ? "nav open" : "nav"}
-        >
-          {links.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className={path.startsWith(href) ? "active" : ""}
-              aria-current={
-                path === href || path.startsWith(`${href}/`)
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav
+        ref={navRef}
+        id="main-navigation"
+        aria-label="Main navigation"
+        className={open ? "nav open" : "nav"}
+      >
+        {links.map(([href, label]) => (
           <Link
-            className="contact-link"
-            href="/contact"
-            aria-current={path === "/contact" ? "page" : undefined}
+            key={href}
+            href={href}
+            aria-current={current(href)}
             onClick={() => setOpen(false)}
           >
-            Contact us <ArrowUpRight size={15} />
+            {label}
           </Link>
-        </nav>
-      </header>
-    </>
+        ))}
+        <Link
+          className="contact-link"
+          href="/contact"
+          aria-current={current("/contact")}
+          onClick={() => setOpen(false)}
+        >
+          Contact us <ArrowUpRight size={15} />
+        </Link>
+      </nav>
+    </header>
   );
 }
