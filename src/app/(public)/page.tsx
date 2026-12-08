@@ -287,11 +287,22 @@ export default async function Home() {
                       </span>
                     )}
                   </div>
-                  <div className="leader-body">
-                    <p className="eyebrow">{title}</p>
-                    <h3>{person.name}</h3>
-                    {person.bio ? <p>{String(person.bio)}</p> : null}
-                  </div>
+                  {person.message ? (
+                    <figure className="leader-body leader-quote">
+                      <span aria-hidden="true">“</span>
+                      <blockquote>{String(person.message)}</blockquote>
+                      <figcaption>
+                        <strong>{person.name}</strong>
+                        <span>{title}</span>
+                      </figcaption>
+                    </figure>
+                  ) : (
+                    <div className="leader-body">
+                      <p className="eyebrow">{title}</p>
+                      <h3>{person.name}</h3>
+                      {person.bio ? <p>{String(person.bio)}</p> : null}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

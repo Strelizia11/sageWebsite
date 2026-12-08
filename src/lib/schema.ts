@@ -87,6 +87,13 @@ export const schemas = {
   people: z.object({
     name,
     bio: text,
+    // Shown large on the homepage, so it is kept short. Empty saves as null: no message.
+    message: z
+      .string()
+      .trim()
+      .max(300, "Keep the personal message to 300 characters or fewer.")
+      .default("")
+      .transform((v) => v || null),
     department: text,
     batch: text,
     photo_id: id,
@@ -226,6 +233,12 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
     fields: [
       { key: "name", label: "Full name", required: true },
       { key: "bio", label: "Short profile", type: "textarea" },
+      {
+        key: "message",
+        label:
+          "Personal Message (Shown on the Homepage for the President and Executive Vice President)",
+        type: "textarea",
+      },
       { key: "department", label: "Department" },
       { key: "batch", label: "Year / batch" },
       { key: "photo_id", label: "Profile photo", type: "media" },

@@ -25,6 +25,15 @@ it("rejects unsafe social links", () =>
       social_url: "javascript:alert(1)",
     }),
   ).toThrow());
+it("keeps a personal message short and saves a blank one as no message", () => {
+  const save = (message?: string) =>
+    validateRecord("people", { name: "Scholar", message }).message;
+  expect(save("  Welcome, scholars.  ")).toBe("Welcome, scholars.");
+  expect(save("   ")).toBeNull();
+  expect(save()).toBeNull();
+  expect(save("a".repeat(300))).toHaveLength(300);
+  expect(() => save("a".repeat(301))).toThrow("300 characters");
+});
 it("strips fields that could promote an account", () => {
   const r = validateRecord("people", {
     name: "Scholar",

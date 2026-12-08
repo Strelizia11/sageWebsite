@@ -12,6 +12,8 @@ Sign in at `/admin/login` with your provisioned administrator account.
 
 Vacant positions stay visible as vacant. Changing the current term preserves historical assignments. A member with historical references cannot be deleted; use archived status instead.
 
+The homepage shows a card for the current term's President and Executive Vice President. To feature a statement from either of them, enter it in their member profile's **Personal Message** field exactly as they gave it, in their own words. It holds up to 300 characters, and line breaks are kept. Leave the field blank to show their title, name and short profile instead. Like the rest of a profile, the message is public once the profile is published or archived, even where the homepage does not show it.
+
 ## Publishing
 
 Use **News & announcements**, **Examinations**, **Results** or **Activities & events**. Create the record, use a lowercase hyphenated slug, and save as draft. Preview the saved version in the editor. After checking the information, set visibility to published and save.
