@@ -1,6 +1,9 @@
 begin;
 insert into auth.users(id) values ('00000000-0000-0000-0000-000000000001') on conflict do nothing;
-insert into admin_users values ('00000000-0000-0000-0000-000000000001');
+insert into public.people(id,name) values ('10000000-0000-0000-0000-000000000001','Test Executive');
+insert into public.academic_terms(id,name,starts_on,ends_on,is_current) values ('20000000-0000-0000-0000-000000000001','Test term','2026-06-01','2027-05-31',true);
+insert into public.officer_assignments(person_id,term_id,position_id) values ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',1);
+insert into public.admin_users(user_id,person_id) values ('00000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001');
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true);
 set local role authenticated;
 do $$declare record_uuid uuid;stamp timestamptz;begin
