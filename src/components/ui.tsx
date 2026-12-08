@@ -83,19 +83,18 @@ export function Card({ item, section }: { item: Row; section: string }) {
 export function SectionTitle({
   title,
   href,
+  more,
 }: {
-  label: string;
   title: string;
   href?: string;
+  more?: string;
 }) {
   return (
     <div className="section-title">
-      <div>
-        <h2>{title}</h2>
-      </div>
-      {href && (
+      <h2>{title}</h2>
+      {href && more && (
         <Link className="text-link" href={href}>
-          View all <ArrowRight size={17} />
+          {more} <ArrowRight size={17} aria-hidden="true" />
         </Link>
       )}
     </div>

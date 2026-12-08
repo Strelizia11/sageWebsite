@@ -1,7 +1,7 @@
 # UDD-SAGE UI/UX plan: phone and desktop
 
 Date: 2026-12-08
-Status: Approved by the user on 2026-12-08, including every call in section 14 and the copy in section 11. Nothing in this plan has been built yet.
+Status: Approved by the user on 2026-12-08, including every call in section 14 and the copy in section 11. Calls 9 to 12 were approved after the homepage build. Phase 1 (foundations) is built and committed. Phase 3 (homepage) was built next, ahead of phase 2, with the pen and the extra homepage sections the user asked for.
 Scope: every public page and the admin area, at phone, tablet and desktop widths.
 Inputs: `PRODUCT.md`, `DESIGN.md`, `docs/superpowers/specs/2026-10-26-academic-ui-design.md`, the current code, and the running site at 375 px and 1440 px. Supabase was not connected, so every content area was seen in its empty state. Admin screens were reviewed from code only.
 Skills applied: Impeccable (modes, adapt, shape), Taste (copy, layout, motion), UI/UX Pro Max (accessibility, touch, navigation, forms) and Emil Kowalski's design engineering (motion). Section 4 lists where they disagree and what this plan chose.
@@ -13,13 +13,17 @@ Keep the identity and rebuild the experience around it. The seal, the navy, whit
 - It leads with real, current information (the next examination, the latest results, news) instead of slogans.
 - It is designed phone first, because most scholars will open it from a phone.
 - Phone and desktop share one set of components, tokens and content order; only the arrangement changes.
-- Motion is limited to feedback, one entrance and the seal's ring.
+- Motion is limited to feedback, one homepage entrance (the pen draws itself as part of it) and the seal's ring.
 
 The site should read as the official office of a serious student organization: orderly, quick to scan and trustworthy. It is not a marketing landing page.
 
 Why refine instead of redesign: `PRODUCT.md` confirms the seal-led professional identity and records that the illustrated direction was rejected. The problems found below are about hierarchy, phone layout, empty states and copy, not about the look.
 
-**Signature detail.** The thin gold ring from the seal is the site's one recurring mark: the seal's ring plays once on the homepage, and the same gold line marks the current page in the navigation and the top edge of date blocks. Nothing else in gold is decorative.
+**Signature detail.** Two marks are taken from the seal, both in gold.
+- **The ring.** It plays once on the homepage, and the same gold line marks the current page in the navigation and the top edge of date blocks.
+- **The pen.** The seal's fountain-pen nib is laid on its side under the homepage brand line. Its slit runs on as a gold line that ends at the seal's four-point star. It draws itself once per session, and it appears nowhere else, so it stays special.
+
+Nothing else in gold is decorative.
 
 ## 2. Visitors and their tasks
 
@@ -63,7 +67,7 @@ The device split is an assumption. Check it against real traffic once the site i
 |---|---|---|
 | Taste: photographs lead every screen; use licensed stand-ins | `PRODUCT.md`: no invented people or campus photography | Only real photos uploaded through the dashboard (activity covers, galleries, portraits). Where none exists, the layout changes (text-only card, date block, initials) instead of showing filler art. |
 | UI/UX Pro Max: serif "university" type (EB Garamond, Crimson Text) and a portfolio grid | `DESIGN.md`: Manrope and DM Sans; no decorative display font | Keep Manrope and DM Sans. Use UI/UX Pro Max for its accessibility, touch, navigation and form rules, not its style pick. |
-| Taste: one section per screen, hero alone on the first screen, scroll "moments" | Impeccable: listings, articles and directories are Read and Operate surfaces where familiar patterns win; atmospheric motion was rejected | Screen-sized sections and a first-screen hero on the homepage only. No scroll moments: the seal's ring is the one signature motion. |
+| Taste: one section per screen, hero alone on the first screen, scroll "moments" | Impeccable: listings, articles and directories are Read and Operate surfaces where familiar patterns win; atmospheric motion was rejected | Screen-sized sections and a first-screen hero on the homepage only. No scroll moments: the seal's ring and the pen are the only signature motion, and both play once on load. |
 | Taste: no all-caps labels | `DESIGN.md`: uppercase eyebrows | One uppercase label style, at 12 px, for metadata only (type, date, status). Decorative uppercase lines go. |
 | Taste: anything moving over 5 s needs a pause control | `DESIGN.md`: the rings have no controls, as you asked | The rings play once on load, in under 5 s, then rest as one still ring. No control is needed because nothing loops. Approved 2026-12-08. |
 | Emil: press scale 0.97; Taste: 0.985 plus 1 px | — | 0.98 for 120 ms, everywhere. |
@@ -107,7 +111,7 @@ Headings use Manrope and everything else DM Sans. Georgia is removed. Dates and 
 
 The `DESIGN.md` tokens stay. The rules for using them:
 
-- **Gold is for marks on navy:** the hero action, the ring, the current-page line, date-block edges. On white, gold never carries text. Gold-toned text or icons on light grounds use the focus gold `#846515`, which is 5.4:1 on white.
+- **Gold is for marks on navy:** the hero action, the ring, the pen, the current-page line, date-block edges. On the navy hero these use the lighter `--gold-on-navy` `#e4c36f` (9.8:1 on navy), which also colours the brand line. On white, gold never carries text. Gold-toned text or icons on light grounds use the focus gold `#846515`, which is 5.4:1 on white.
 - **Navy** is the primary action colour on light grounds. **Muted** `#5f697c` is 5.5:1 on white and 5.0:1 on the section surface.
 - **Status colours** are new tokens:
 
@@ -192,14 +196,17 @@ PHONE 390 px - menu open
 2. Hero, with identity and the "what's next" tiles. It fills the first screen at every width.
 3. News and announcements, the latest three.
 4. Upcoming activities, the next three.
-5. Officers and committees, a summary of the current term.
-6. Useful links, only when set in site settings.
-7. Footer.
+5. Mission and vision, from site settings.
+6. Officers and committees: the four committees, plus the current term's leaders when a term exists.
+7. On this site: a short guide to the main sections.
+8. Useful links, only when set in site settings.
+9. Footer.
 
 **Hero content:**
-- **Kicker:** "Universidad de Dagupan".
 - **h1:** "Scholars' Association for Greater Excellence".
+- **University line,** below the h1: "Universidad de Dagupan". Impeccable bans a kicker above a heading, so the name moved under it.
 - **Gold brand line,** the page's one slogan: "Scholars today. Leaders for tomorrow."
+- **Pen rule,** under the brand line: the seal's nib on its side, a gold line and the seal's star (section 1). It is decorative and hidden from screen readers. It is up to 26 rem wide, and the nib is 56 px on phones and 72 px from 1024 px.
 - **Introduction:** the editable text from site settings.
 - **Primary action:** "View exam details" when an examination is scheduled (it opens that examination), otherwise "See exam schedules".
 - **Secondary action:** "About UDD-SAGE" as a text link.
@@ -219,13 +226,13 @@ DESKTOP 1440 x 900 - homepage
 +------------------------------------------------------------------------------+
 | NAVY GROUND                                                                  |
 |                                                                              |
-|   Universidad de Dagupan                                .--------.           |
-|   Scholars' Association                               /            \         |
-|   for Greater Excellence                             |     SEAL     |        |
-|   Scholars today. Leaders for tomorrow.              |    320 px    |        |
-|   <introduction from site settings,                   \            /         |
-|    two lines at most>                                   '--------'           |
-|                                                       rings play once        |
+|   Scholars' Association                                 .--------.           |
+|   for Greater Excellence                              /            \         |
+|   Universidad de Dagupan                             |     SEAL     |        |
+|   Scholars today. Leaders for tomorrow.              |    340 px    |        |
+|   [nib]=========== gold line ===========*             \            /         |
+|   <introduction from site settings,                     '--------'           |
+|    two lines at most>                                  rings play once       |
 |   [ View exam details ]   About UDD-SAGE ->                                  |
 |                                                                              |
 |   +----------------------+ +----------------------+ +----------------------+ |
@@ -242,11 +249,12 @@ DESKTOP 1440 x 900 - homepage
 | | <title>              | | <title>              | | (text-only card)     |   |
 | +----------------------+ +----------------------+ +----------------------+   |
 |                                                                              |
-| Upcoming activities . Officers and committees . Useful links . footer        |
+| Upcoming activities . Mission and vision . Officers and committees .         |
+| On this site . Useful links . footer                                         |
 +------------------------------------------------------------------------------+
 ```
 
-On desktop the hero fills the screen below the header and announcement bar, between 600 and 860 px tall. The seal sits in the right column at about 320 px. Tablet keeps two columns with a 220 px seal and three tiles across from 768 px.
+On desktop the hero fills the screen below the header and announcement bar, between 600 and 860 px tall. The seal sits in the right column at 340 px. Tablet keeps two columns with a 220 px seal and three tiles across from 768 px.
 
 ```text
 PHONE 390 x 844 - homepage
@@ -254,27 +262,29 @@ PHONE 390 x 844 - homepage
 | (o) UDD-SAGE               [=] |
 +--------------------------------+
 | NAVY GROUND                    |
-| (seal)  Universidad de Dagupan |
-|                                |
+| (seal)                         |
 | Scholars' Association for      |
 | Greater Excellence             |
+| Universidad de Dagupan         |
 | Scholars today. Leaders for    |
 | tomorrow.                      |
-|                                |
+| [nib]====== gold line ======*  |
 | +----------------------------+ |
 | | Next examination         > | |
 | | <date>, <time> PHT         | |
 | | <venue>                    | |
 | +----------------------------+ |
-| [     View exam details      ] |
+| [ View exam details -> ]       |
 | About UDD-SAGE ->              |
-|~~~~~~ first screen ends ~~~~~~~|
-| WHITE BAND                     |
 | <introduction from settings>   |
-| Latest results               > |
-| <result title> . <date>        |
-| Next activity                > |
-| <date> . <activity title>      |
+|~~~~~~ first screen ends ~~~~~~~|
+| +----------------------------+ |
+| | Latest results           > | |
+| | <result title>             | |
+| +----------------------------+ |
+| | Next activity            > | |
+| | <activity title>           | |
+| +----------------------------+ |
 +--------------------------------+
 | News and announcements         |
 | NEWS . <date>          +-----+ |
@@ -284,11 +294,36 @@ PHONE 390 x 844 - homepage
 +--------------------------------+
 ```
 
-On phones the hero holds the 64 px seal, the kicker, the h1, the brand line, the next-examination tile and both actions. The introduction, latest results and next activity move into the band directly below the hero. Content order matches desktop; only the arrangement changes.
+On phones everything stays on the navy ground, in one column. The first screen holds:
+- the 64 px seal
+- the h1, the university line and the brand line
+- the pen
+- the next-examination tile and both actions
 
-**Empty rules.** The status tiles always show, because "No examination scheduled yet" is itself information. News, Activities and Officers sections are hidden when they have nothing to show. A brand-new site with no content is therefore a hero and a footer, not a page of empty boxes.
+The introduction, latest results and next activity follow directly after. Content order matches desktop; only the arrangement changes.
 
-**Officers band.** It shows the current term's name, the President and Executive Vice President (photo or initials, name, title) and a "Meet the officers" button. It is hidden when no current term exists.
+**Empty rules.**
+- **Always shown:**
+  - The status tiles, because "No examination scheduled yet" is itself information.
+  - Officers and committees, because the four committees are fixed in `src/lib/domain.ts`, so it is never empty.
+  - On this site.
+- **Hidden when empty:** News, Activities, Mission and vision, and Useful links.
+
+A brand-new site with no content is therefore the hero, Officers and committees, On this site and the footer, not a page of empty boxes.
+
+**Mission and vision.** This section shows the two texts from site settings, with a link to "About UDD-SAGE". They stack on phones and sit side by side from 768 px. A text that is empty is left out, and the section is hidden when both are empty.
+
+**Officers and committees.** On the left are the heading, one line of text and a "Meet the officers" button. On the right are the four committees. When a current term exists, it adds the term's name and its President and Executive Vice President (photo or initials, name, title). From 1024 px the two sides sit in 5 : 7 columns.
+
+**On this site.** Six rows, each linking to a section with the one-line description that section already uses:
+- Examinations
+- Results
+- News and announcements
+- Activities
+- Member directory
+- About UDD-SAGE
+
+They take one column on phones, two from 768 px and three from 1024 px.
 
 ### 8.2 Listing pages: Examinations, Results, News, Activities
 
@@ -582,7 +617,7 @@ PHONE - admin editor
 
 ## 9. Motion
 
-The rules: motion is feedback or orientation, never decoration. Nothing moves because the page scrolled. Everything finishes in under 300 ms except the hero entrance, sheets and the ring. One easing family is used throughout.
+The rules: motion is feedback or orientation, never decoration. Nothing moves because the page scrolled. Everything finishes in under 300 ms except the hero entrance (with the pen), sheets and the ring. One easing family is used throughout.
 
 **Tokens:**
 - `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for entering and hover.
@@ -598,13 +633,14 @@ The rules: motion is feedback or orientation, never decoration. Nothing moves be
 | Phone menu | open, close | fade plus 8 px drop; no stagger | 200 ms open, 150 ms close | ties the menu to the header |
 | Filter sheet | open, close | slides up from the bottom, backdrop fades | 300 ms open, 200 ms close | rises from where the thumb is |
 | Segmented control | change | active fill slides | 200 ms | shows which option replaced which |
-| Hero entrance | first homepage view in a session | h1, brand line and actions fade up 12 px, 60 ms apart; tiles fade in; the seal is visible from the first paint | under 1 s in total | first impression, not repeated on every return |
+| Hero entrance | first homepage view in a session (a `sessionStorage` flag, set before first paint) | h1, university line, brand line, introduction and actions fade up 12 px, 60 ms apart; tiles fade in 60 ms apart; the seal is visible from the first paint | 600 ms each (tiles 500 ms); copy and tiles done within 1 s | first impression, not repeated on every return |
+| Pen | same | the nib slides 12 px in from the left; the gold line draws out of the nib from left to right (`scaleX`); the star turns 45° and grows from 0.6 as the line reaches it | nib 500 ms from 180 ms, line 700 ms from 300 ms, star 450 ms from 640 ms; done by about 1.1 s | the seal's pen writing the brand line's underline; the delight belongs to the rare first view |
 | Seal ring | same | three rings expand once (start 0, 0.6, 1.2 s; 2.8 s each), then one still ring stays | about 4 s, then stops | the signature, under the 5 s limit |
 | Skeleton | while loading | opacity pulse 0.55 to 1 | 1.2 s cycle | shows the page is working |
 | Admin save toast | after saving | fade plus 8 px rise | 200 ms in, 150 ms out | confirms the save |
 
 - **Hover effects** apply only under `@media (hover: hover) and (pointer: fine)`.
-- **Reduced motion** keeps colour and opacity changes (at most 150 ms) but drops movement. The ring shows as one still ring, the hero stands without an entrance and skeletons stop pulsing. This replaces today's global `transition: none !important`.
+- **Reduced motion** keeps colour and opacity changes (at most 150 ms) but drops movement. The ring shows as one still ring, the hero stands without an entrance, the pen is already drawn and skeletons stop pulsing. This replaces today's global `transition: none !important`.
 - **Never:** reveals on scroll, parallax, carousels, tickers, `scale(0)` entrances, `ease-in` on interface elements, or `transition: all`.
 - **Optional later:** the card cover grows into the article cover when a card is opened, using React 19.3's `<ViewTransition>`, which works with this Next.js version's App Router (`node_modules/next/dist/docs/01-app/02-guides/view-transitions.md`). The site works the same without it.
 
@@ -612,7 +648,7 @@ The rules: motion is feedback or orientation, never decoration. Nothing moves be
 
 - **Contrast:** text is at least 4.5:1, large text 3:1. Gold is never text on white. Every token pair is checked.
 - **Tap targets:** at least 44 x 44 px, with 8 px between them. This includes navigation, chips, pagination and footer links.
-- **Focus:** the 3 px dark-gold outline stays, and is never hidden by the sticky header.
+- **Focus:** the 3 px dark-gold outline stays, and is never hidden by the sticky header. On the navy hero it turns light gold `#e4c36f` (9.8:1 on navy), because dark gold there is only 3.1:1.
 - **Keyboard:** the menu, filter sheet and dialogs keep focus inside, close on Escape and return focus to their trigger.
 - **Page structure:** one h1 per page, headings in order, landmarks labelled, the skip link kept.
 - **Forms:** visible labels, errors under the field they belong to, entered values kept after a failed save, and `inputmode="numeric"` for the year.
@@ -630,10 +666,11 @@ The rules, from Taste:
 
 | Where | Now | Proposed |
 |---|---|---|
-| Home h1 | Scholars today. Leaders for tomorrow. | Scholars' Association for Greater Excellence (kicker: Universidad de Dagupan) |
+| Home h1 | Scholars today. Leaders for tomorrow. | Scholars' Association for Greater Excellence (with "Universidad de Dagupan" on the line below) |
 | Home brand line | — | Scholars today. Leaders for tomorrow. (kept, moved under the h1) |
 | Home actions | Discover SAGE · View examinations | View exam details or See exam schedules · About UDD-SAGE |
 | Home sections | The latest at SAGE · A little preparation. A world of possibility. · Coming together · Different strengths. One SAGE community. | News and announcements · (merged into the hero tiles) · Upcoming activities · Officers and committees |
+| Home sections added | — | Mission and vision · Officers and committees: "Meet the core officers and the four committees that bring SAGE together." · On this site |
 | Section links | View all | All news · All activities |
 | Card label | Read more | removed: the whole card is the link |
 | Hero bottom strip | EXCELLENCE IN EVERY ENDEAVOR · UNIVERSIDAD DE DAGUPAN ↗ | removed |
@@ -649,7 +686,7 @@ The rules, from Taste:
 | Empty examinations | pop-up "No schedule announced yet" | inline panel: "No examination schedule has been announced yet." |
 | Page titles | a gold full stop added to every title | removed |
 
-The Playwright test in `tests/e2e/public.spec.ts` looks for the "View examinations" link and checks the ring animation's CSS. Both change, so the test changes with them.
+The Playwright test in `tests/e2e/public.spec.ts` looked for the "View examinations" link. It now looks for "See exam schedules". Its ring check still holds, because the ring still runs `seal-ripple-out` on the first view.
 
 ## 12. Images
 
@@ -665,7 +702,7 @@ Each phase ships on its own, and none of them changes routes, authentication, au
 
 1. **Foundations.** One token block (remove the duplicate `:root` values in `globals.css`), the type scale, motion tokens, the new reduced-motion rule, focus and tap sizes, and phone-first queries for new work. Remove the top strip and make the header sticky. Files: `src/app/globals.css`, `src/app/academic.css`, `src/components/header.tsx`.
 2. **Navigation and footer.** Grouped full-screen menu, desktop order, footer columns. Files: `src/components/header.tsx`, `src/app/(public)/layout.tsx`.
-3. **Homepage.** Hero with status tiles, the ring playing once, announcement bar, section order and the rules for hiding empty sections. Files: `src/app/(public)/page.tsx`, `src/components/seal-orbit.tsx`, `src/components/ui.tsx`.
+3. **Homepage** (built 2026-12-08, ahead of phase 2). Hero with status tiles and the pen, the ring playing once, announcement bar, section order and the rules for hiding empty sections. Files: `src/app/(public)/page.tsx`, `src/components/pen-rule.tsx`, `src/components/hero-entrance.tsx`, `src/components/ui.tsx`, `src/lib/data.ts`, `src/app/academic.css`, `src/app/globals.css`, `tests/e2e/home.spec.ts`.
 4. **Listings.** Segmented controls, phone filter sheet, chips, date-led rows, inline empty states (delete `src/components/schedule-notice.tsx`) and `loading.tsx` skeletons. Files: `src/app/(public)/[section]/page.tsx`, `src/components/ui.tsx`, one new filter-sheet component.
 5. **Detail pages.** Key-facts panel, download rows, cancelled and archived notices, print styles. File: `src/app/(public)/[section]/[slug]/page.tsx`.
 6. **People.** Officers and members layouts, avatars, vacant states, department and batch selects. Files: `src/app/(public)/officers/page.tsx`, `src/app/(public)/members/page.tsx`, `src/lib/data.ts`.
@@ -687,6 +724,13 @@ Each phase ships on its own, and none of them changes routes, authentication, au
 6. Reorder the navigation by task and group the phone menu.
 7. No bottom tab bar on phones.
 8. Remove the auto-opening "No schedule" pop-up.
+
+Added by the homepage build (approved 2026-12-08):
+
+9. "Universidad de Dagupan" sits below the h1 instead of above it as a kicker.
+10. The seal's pen becomes a second signature mark: under the homepage brand line, drawn once per session, and used nowhere else.
+11. The homepage adds Mission and vision and an "On this site" guide, and always shows the committees.
+12. Focus rings on the navy hero are light gold.
 
 ## 15. Not in this plan
 

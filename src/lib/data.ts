@@ -112,6 +112,13 @@ export async function rows(table: string) {
   if (error) throw error;
   return (data || []) as Row[];
 }
+export async function peopleByIds(ids: string[]) {
+  const db = publicDB();
+  if (!db || !ids.length) return [] as Row[];
+  const { data, error } = await db.from("people").select("*").in("id", ids);
+  if (error) throw error;
+  return (data || []) as Row[];
+}
 export function attachmentTable(table: string) {
   return (
     {

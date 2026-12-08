@@ -26,7 +26,7 @@ test("academic homepage keeps identity and examination access usable at every si
       page.getByRole("img", { name: /official seal/ }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "View examinations" }),
+      page.getByRole("link", { name: "See exam schedules" }),
     ).toHaveAttribute("href", "/examinations");
     expect(
       await page.locator("body").evaluate((el) => el.scrollWidth),

@@ -1,55 +1,115 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Megaphone } from "lucide-react";
+import { settings, list, homepage, rows, peopleByIds } from "@/lib/data";
+import { Card, Markdown, SectionTitle } from "@/components/ui";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  Award,
-  Users,
-} from "lucide-react";
-import { settings, list, homepage } from "@/lib/data";
-import { Card, Empty, SectionTitle } from "@/components/ui";
-import { FULL_NAME, formatManilaDate } from "@/lib/domain";
+  committees,
+  formatManilaDate,
+  formatTime,
+  positions,
+} from "@/lib/domain";
 import { SealOrbit } from "@/components/seal-orbit";
+import { PenRule } from "@/components/pen-rule";
+import { HeroEntrance } from "@/components/hero-entrance";
+
+// Where each part of the site lives, in words already used on those pages.
+const guide = [
+  [
+    "/examinations",
+    "Examinations",
+    "Schedules, venues, and everything you need to know before examination day.",
+  ],
+  [
+    "/results",
+    "Results",
+    "Official result announcements and downloadable files, in one place.",
+  ],
+  [
+    "/news",
+    "News and announcements",
+    "Stories, official announcements, and updates from our community.",
+  ],
+  [
+    "/activities",
+    "Activities",
+    "Upcoming and past activities organized by UDD-SAGE.",
+  ],
+  [
+    "/members",
+    "Member directory",
+    "Published profiles of current and past members.",
+  ],
+  ["/about", "About UDD-SAGE", "Background, mission, vision and objectives."],
+] as const;
+
 export default async function Home() {
-  const [s, news, nextExams, results, events, featured, announcements] =
-    await Promise.all([
-      settings(),
-      list("posts"),
-      homepage("examination"),
-      list("results"),
-      list("activities", { period: "upcoming" }),
-      homepage("featured"),
-      homepage("announcements"),
-    ]);
-  const exams = { items: nextExams };
+  const [
+    s,
+    news,
+    nextExams,
+    results,
+    events,
+    featured,
+    announcements,
+    terms,
+    assignments,
+  ] = await Promise.all([
+    settings(),
+    list("posts"),
+    homepage("examination"),
+    list("results"),
+    list("activities", { period: "upcoming" }),
+    homepage("featured"),
+    homepage("announcements"),
+    rows("academic_terms"),
+    rows("officer_assignments"),
+  ]);
+  const exam = nextExams[0];
+  const result = results.items[0];
+  const activity = events.items[0];
+  const announcement = announcements[0];
+  const stories = (featured.length ? featured : news.items).slice(0, 3);
+  const examHref = exam ? `/examinations/${exam.slug}` : "/examinations";
+  // The current term's President and Executive Vice President (positions 1 and 2).
+  const term = terms.find((t) => t.is_current);
+  const seats = term
+    ? [1, 2].flatMap((position) => {
+        const id = assignments.find(
+          (a) => a.term_id === term.id && a.position_id === position,
+        )?.person_id;
+        return id ? [{ title: positions[position - 1], id: String(id) }] : [];
+      })
+    : [];
+  const people = await peopleByIds(seats.map((seat) => seat.id));
+  const leaders = seats.flatMap((seat) => {
+    const person = people.find((p) => String(p.id) === seat.id);
+    return person ? [{ ...seat, person }] : [];
+  });
+  const usefulLinks = String(s.quick_links || "")
+    .split("\n")
+    .map((line) => line.split("|").map((x) => x.trim()))
+    .filter(([label, url]) => label && /^https?:\/\//.test(url || ""));
   return (
     <>
-      <section className="hero academic-hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <h1>
-              Scholars today.
-              <br />
-              <span>Leaders for tomorrow.</span>
-            </h1>
-            <p className="hero-name">{FULL_NAME}</p>
-            <p className="hero-description">
-              {String(
-                s.introduction ||
-                  "A community brought together by scholarship, leadership, and the pursuit of greater excellence.",
-              )}
-            </p>
-            <div className="hero-actions">
-              <Link className="button gold-button" href="/about">
-                Discover SAGE <ArrowUpRight size={18} />
-              </Link>
-              <Link className="hero-secondary" href="/examinations">
-                View examinations <ArrowRight size={17} />
-              </Link>
-            </div>
-          </div>
-          <div className="hero-emblem academic-seal">
+      {announcement && (
+        <Link className="announcement-bar" href={`/news/${announcement.slug}`}>
+          <span className="wrap">
+            <Megaphone size={18} aria-hidden="true" />
+            <span>
+              <strong>Announcement:</strong> {announcement.title}
+            </span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </span>
+        </Link>
+      )}
+      <section
+        className="home-hero"
+        aria-labelledby="home-title"
+        suppressHydrationWarning
+      >
+        <HeroEntrance />
+        <div className="wrap home-hero-grid">
+          <div className="home-seal">
             <SealOrbit>
               <img
                 src={
@@ -60,182 +120,205 @@ export default async function Home() {
                 height={280}
               />
             </SealOrbit>
-            <div className="emblem-caption">
-              <strong>UDD-SAGE</strong>
-              <span>Scholarship. Leadership. Service.</span>
-            </div>
           </div>
-        </div>
-        <div className="hero-bottom wrap">
-          <span>EXCELLENCE IN EVERY ENDEAVOR</span>
-          <span>
-            UNIVERSIDAD DE DAGUPAN <span className="gold">↗</span>
-          </span>
-        </div>
-      </section>
-      <section className="quick-strip wrap" aria-label="Quick links">
-        {[
-          [
-            "/examinations",
-            "Examination schedules",
-            "Plan your next step",
-            BookOpen,
-          ],
-          ["/results", "Latest results", "View official releases", Award],
-          [
-            "/activities",
-            "Upcoming activities",
-            "Be part of the community",
-            CalendarDays,
-          ],
-          ["/members", "Member directory", "Meet our scholars", Users],
-        ].map(([href, title, sub, Icon]) => {
-          const I = Icon as typeof Users;
-          return (
-            <Link key={String(href)} href={String(href)}>
-              <I size={24} />
-              <span>
-                <strong>{String(title)}</strong>
-                <small>{String(sub)}</small>
+          <h1 id="home-title">Scholars’ Association for Greater Excellence</h1>
+          <p className="hero-university">Universidad de Dagupan</p>
+          <p className="hero-brand">Scholars today. Leaders for tomorrow.</p>
+          <PenRule />
+          <p className="hero-intro">
+            {String(
+              s.introduction ||
+                "A community brought together by scholarship, leadership, and the pursuit of greater excellence.",
+            )}
+          </p>
+          <div className="home-actions">
+            <Link className="button gold-button" href={examHref}>
+              {exam ? "View exam details" : "See exam schedules"}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link className="hero-secondary" href="/about">
+              About UDD-SAGE <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <Link className="status-tile tile-exam" href={examHref}>
+            <span className="status-label">Next examination</span>
+            <strong className="status-value">
+              {exam ? exam.title : "No examination scheduled yet"}
+            </strong>
+            {exam?.starts_at && (
+              <span className="status-meta">
+                <time dateTime={exam.starts_at}>
+                  {formatManilaDate(exam.starts_at)},{" "}
+                  {formatTime(exam.starts_at)} PHT
+                </time>
+                {exam.venue ? ` · ${String(exam.venue)}` : null}
               </span>
-              <ArrowUpRight size={18} />
-            </Link>
-          );
-        })}
+            )}
+            <ArrowUpRight className="status-arrow" size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            className="status-tile tile-results"
+            href={result ? `/results/${result.slug}` : "/results"}
+          >
+            <span className="status-label">Latest results</span>
+            <strong className="status-value">
+              {result ? result.title : "No results published yet"}
+            </strong>
+            {result?.published_at && (
+              <span className="status-meta">
+                Published{" "}
+                <time dateTime={result.published_at}>
+                  {formatManilaDate(result.published_at)}
+                </time>
+              </span>
+            )}
+            <ArrowUpRight className="status-arrow" size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            className="status-tile tile-activity"
+            href={activity ? `/activities/${activity.slug}` : "/activities"}
+          >
+            <span className="status-label">Next activity</span>
+            <strong className="status-value">
+              {activity ? activity.title : "No upcoming activities"}
+            </strong>
+            {activity?.starts_at && (
+              <span className="status-meta">
+                <time dateTime={activity.starts_at}>
+                  {formatManilaDate(activity.starts_at)}
+                </time>
+                {activity.venue ? ` · ${String(activity.venue)}` : null}
+              </span>
+            )}
+            <ArrowUpRight className="status-arrow" size={18} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
-      {announcements.length > 0 && (
-        <section className="wrap announcements">
-          <p className="eyebrow">IMPORTANT ANNOUNCEMENTS</p>
-          {announcements.map((a) => (
-            <Link href={`/news/${a.slug}`} key={a.id}>
-              {a.title}
-              <ArrowUpRight size={17} />
-            </Link>
-          ))}
-        </section>
-      )}
-      <section className="wrap section">
-        <SectionTitle
-          label="FROM OUR COMMUNITY"
-          title="The latest at SAGE"
-          href="/news"
-        />
-        {(featured.length ? featured : news.items).length ? (
+      {stories.length > 0 && (
+        <section className="wrap home-section">
+          <SectionTitle
+            title="News and announcements"
+            href="/news"
+            more="All news"
+          />
           <div className="cards">
-            {(featured.length ? featured : news.items).slice(0, 3).map((x) => (
+            {stories.map((x) => (
               <Card key={x.id} item={x} section="news" />
             ))}
           </div>
-        ) : (
-          <Empty
-            title="Our next story starts here"
-            text="Visit again for news, official announcements, and stories from the SAGE community."
+        </section>
+      )}
+      {events.items.length > 0 && (
+        <section className="wrap home-section">
+          <SectionTitle
+            title="Upcoming activities"
+            href="/activities"
+            more="All activities"
           />
-        )}
-      </section>
-      <section className="academic-band">
-        <div className="wrap academic-grid">
-          <div>
-            <h2>
-              A little preparation.
-              <br />
-              <em>A world of possibility.</em>
-            </h2>
-            <p>
-              Find examination schedules, important reminders, and official
-              results.
-            </p>
-            <Link className="text-link" href="/examinations">
-              Examination information <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="academic-panels">
-            <Link
-              href={
-                exams.items[0]
-                  ? `/examinations/${exams.items[0].slug}`
-                  : "/examinations"
-              }
-            >
-              <span className="eyebrow">NEXT EXAMINATION</span>
-              <h3>{exams.items[0]?.title || "Stay ready for what’s next"}</h3>
-              <p>
-                {exams.items[0]
-                  ? formatManilaDate(exams.items[0].starts_at)
-                  : "Schedules will be posted once announced."}
-              </p>
-              <ArrowUpRight size={22} />
-            </Link>
-            <Link href="/results">
-              <span className="eyebrow">LATEST RESULTS</span>
-              <h3>
-                {results.items[0]?.title ||
-                  "Official releases, all in one place"}
-              </h3>
-              <p>
-                {results.items[0]
-                  ? formatManilaDate(results.items[0].published_at)
-                  : "Published examination results will appear here."}
-              </p>
-              <ArrowUpRight size={22} />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="wrap section">
-        <SectionTitle
-          label="MAKE MOMENTS MATTER"
-          title="Coming together"
-          href="/activities"
-        />
-        {events.items.length ? (
           <div className="cards">
             {events.items.slice(0, 3).map((x) => (
               <Card key={x.id} item={x} section="activities" />
             ))}
           </div>
-        ) : (
-          <Empty
-            title="More moments to look forward to"
-            text="Our upcoming activities and events will be announced here."
+        </section>
+      )}
+      {s.mission || s.vision ? (
+        <section className="wrap home-section">
+          <SectionTitle
+            title="Mission and vision"
+            href="/about"
+            more="About UDD-SAGE"
           />
-        )}
-      </section>
-      <section className="community-banner wrap">
-        <div>
-          <h2>
-            Different strengths.
-            <br />
-            <em>One SAGE community.</em>
-          </h2>
-        </div>
-        <div>
+          <div className="mission-grid">
+            {s.mission ? (
+              <div>
+                <h3>Mission</h3>
+                <Markdown text={s.mission} />
+              </div>
+            ) : null}
+            {s.vision ? (
+              <div>
+                <h3>Vision</h3>
+                <Markdown text={s.vision} />
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+      <section className="wrap home-section leadership">
+        <div className="leadership-intro">
+          <h2>Officers and committees</h2>
           <p>
-            Get to know our core officers and the committees that bring our
-            organization together.
+            Meet the core officers and the four committees that bring SAGE
+            together.
           </p>
-          <Link className="button white-button" href="/officers">
-            Meet our leadership <ArrowUpRight size={18} />
+          <Link className="button" href="/officers">
+            Meet the officers <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
+        <div className="leadership-detail">
+          {term && leaders.length > 0 && (
+            <div>
+              <h3>{term.name}</h3>
+              <ul className="leaders">
+                {leaders.map(({ title, person }) => (
+                  <li key={title}>
+                    {person.photo_id ? (
+                      <img
+                        src={`/api/media/${person.photo_id}`}
+                        alt=""
+                        width={56}
+                        height={56}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="leader-initial" aria-hidden="true">
+                        {String(person.name || "").charAt(0)}
+                      </span>
+                    )}
+                    <span>
+                      <strong>{person.name}</strong>
+                      <span>{title}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <h3>Committees</h3>
+            <ul className="committee-list">
+              {committees.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
-      {String(s.quick_links || "")
-        .split("\n")
-        .filter((x) => x.includes("|")).length > 0 && (
-        <section className="wrap section">
-          <SectionTitle label="USEFUL RESOURCES" title="Quick links" />
+      <section className="wrap home-section">
+        <SectionTitle title="On this site" />
+        <ul className="site-guide">
+          {guide.map(([href, title, text]) => (
+            <li key={href}>
+              <Link href={href}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {usefulLinks.length > 0 && (
+        <section className="wrap home-section">
+          <SectionTitle title="Useful links" />
           <div className="link-grid">
-            {String(s.quick_links)
-              .split("\n")
-              .map((line, i) => {
-                const [label, url] = line.split("|").map((x) => x.trim());
-                return /^https?:\/\//.test(url || "") ? (
-                  <a key={i} href={url} rel="noopener noreferrer">
-                    {label}
-                    <ArrowUpRight />
-                  </a>
-                ) : null;
-              })}
+            {usefulLinks.map(([label, url], i) => (
+              <a key={i} href={url} rel="noopener noreferrer">
+                {label}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </section>
       )}
