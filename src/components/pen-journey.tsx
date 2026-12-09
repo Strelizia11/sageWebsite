@@ -128,7 +128,9 @@ export function PenJourney() {
           />
         </svg>
         <p className="eyebrow hero-eyebrow">
-          Universidad de Dagupan · Scholars’ Association for Greater Excellence
+          Universidad de Dagupan
+          <br />
+          Scholars’ Association for Greater Excellence
         </p>
         <h1 id="home-title" className="hero-title">
           <span>
