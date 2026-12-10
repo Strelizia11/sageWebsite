@@ -101,7 +101,8 @@ export const schemas = {
   }),
   academic_terms: z
     .object({
-      name,
+      school_year: name,
+      semester: z.coerce.number().int().min(1).max(2),
       starts_on: z.iso.date(),
       ends_on: z.iso.date(),
       is_current: z.coerce.boolean().default(false),
@@ -113,6 +114,10 @@ export const schemas = {
   officer_assignments: z.object({
     person_id: z.string().uuid(),
     position_id: z.coerce.number().int().min(1).max(8),
+    term_id: z.string().uuid(),
+  }),
+  scholar_renewals: z.object({
+    person_id: z.string().uuid(),
     term_id: z.string().uuid(),
   }),
   committee_memberships: z.object({
@@ -253,10 +258,36 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
   academic_terms: {
     label: "Academic terms",
     fields: [
-      { key: "name", label: "Academic year / term", required: true },
+      { key: "school_year", label: "School year (e.g. 2026–2027)", required: true },
+      {
+        key: "semester",
+        label: "Semester (1 = 1st, 2 = 2nd)",
+        type: "select",
+        options: ["1", "2"],
+        required: true,
+      },
       { key: "starts_on", label: "Start date", type: "date", required: true },
       { key: "ends_on", label: "End date", type: "date", required: true },
       { key: "is_current", label: "Current term", type: "checkbox" },
+    ],
+  },
+  scholar_renewals: {
+    label: "Scholar renewals",
+    fields: [
+      {
+        key: "term_id",
+        label: "Term",
+        type: "select",
+        relation: "academic_terms",
+        required: true,
+      },
+      {
+        key: "person_id",
+        label: "Scholar (not renewed for a term = not a member that term)",
+        type: "select",
+        relation: "people",
+        required: true,
+      },
     ],
   },
   officer_assignments: {

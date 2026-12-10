@@ -10,6 +10,7 @@ insert into public.people(id,name,status) values
  ('10000000-0000-0000-0000-000000000002','Draft Profile','draft');
 insert into public.academic_terms(id,name,starts_on,ends_on,is_current) values
  ('20000000-0000-0000-0000-000000000001','Test term','2026-06-01','2027-05-31',true);
+insert into public.scholar_renewals(person_id,term_id) values ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001');
 insert into public.officer_assignments(person_id,term_id,position_id) values
  ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',1);
 insert into public.admin_users(user_id,person_id) values

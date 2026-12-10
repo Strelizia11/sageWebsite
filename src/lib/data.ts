@@ -34,10 +34,17 @@ export async function list(
   const page = parsePage(p.page);
   const db = publicDB();
   if (!db) return { items: [], total: 0, page };
-  let q = db
-    .from(table)
-    .select("*", { count: "exact" })
-    .eq("status", p.archive === "true" ? "archived" : "published");
+  let q = db.from(table).select("*", { count: "exact" });
+  // shortcut: renewed ids travel in the query URL, fine for a few hundred scholars; move to an RPC past that.
+  // Scholars renewed for the current term are current members; anyone not
+  // renewed is terminated from the organization and moves to the archive.
+  const renewed =
+    table === "people" ? await currentRenewals(db) : null;
+  if (!renewed)
+    q = q.eq("status", p.archive === "true" ? "archived" : "published");
+  else if (p.archive === "true")
+    q = q.or(`status.eq.archived,id.not.in.(${renewed.join(",")})`);
+  else q = q.eq("status", "published").in("id", renewed);
   const term = (p.q || "")
     .trim()
     .slice(0, 100)
@@ -109,6 +116,23 @@ export async function list(
   if (error)
     throw new Error("Unable to load this directory. Please try again.");
   return { items: (data || []) as Row[], total: count || 0, page: shown };
+}
+/** Person ids renewed for the current term, or null when no term is current. */
+async function currentRenewals(db: NonNullable<ReturnType<typeof publicDB>>) {
+  const { data: term, error } = await db
+    .from("academic_terms")
+    .select("id")
+    .eq("is_current", true)
+    .maybeSingle();
+  if (error) throw error;
+  if (!term) return null;
+  const renewals = await db
+    .from("scholar_renewals")
+    .select("person_id")
+    .eq("term_id", term.id)
+    .limit(5000);
+  if (renewals.error) throw renewals.error;
+  return (renewals.data || []).map((r) => String(r.person_id));
 }
 export async function detail(table: string, slug: string) {
   const db = publicDB();
