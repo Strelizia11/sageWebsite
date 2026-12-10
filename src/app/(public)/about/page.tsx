@@ -1,14 +1,14 @@
 import { settings } from "@/lib/data";
 import { Heading, Markdown, Empty } from "@/components/ui";
 import { FULL_NAME } from "@/lib/domain";
-export const metadata = { title: "About our organization" };
+export const metadata = { title: "About Our Organization" };
 export default async function About() {
   const s = await settings();
   return (
     <>
       <Heading
         eyebrow="WHO WE ARE"
-        title="Rooted in scholarship. United in purpose"
+        title="Rooted in Scholarship. United in Purpose"
         description={FULL_NAME}
       />
       <section className="wrap section about-intro">
@@ -18,9 +18,9 @@ export default async function About() {
         />
         <div>
           <h2>
-            Excellence begins
+            Excellence Begins
             <br />
-            with community.
+            with Community.
           </h2>
           {s.description || s.background ? (
             <>
@@ -37,7 +37,7 @@ export default async function About() {
       <section className="wrap section values-grid">
         {["mission", "vision", "objectives"].map((key) => (
           <div className="value-card" key={key}>
-            <h2>Our {key}</h2>
+            <h2>Our {key[0].toUpperCase() + key.slice(1)}</h2>
             {s[key] ? (
               <Markdown text={s[key]} />
             ) : (

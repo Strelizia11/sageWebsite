@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "UDD-SAGE — Scholars for greater excellence",
+    default: "UDD-SAGE — Scholars for Greater Excellence",
     template: "%s | UDD-SAGE",
   },
   description: FULL_NAME,

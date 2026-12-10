@@ -53,7 +53,7 @@ export default async function Listing({ params, searchParams }: Props) {
               <label>
                 Type
                 <select name="type" defaultValue={p.type}>
-                  <option value="">All updates</option>
+                  <option value="">All Updates</option>
                   <option value="news">News</option>
                   <option value="announcement">Announcements</option>
                 </select>
@@ -63,8 +63,8 @@ export default async function Listing({ params, searchParams }: Props) {
               <label>
                 When
                 <select name="period" defaultValue={p.period}>
-                  <option value="">All dates</option>
-                  <option value="upcoming">Upcoming / ongoing</option>
+                  <option value="">All Dates</option>
+                  <option value="upcoming">Upcoming / Ongoing</option>
                   <option value="past">Past</option>
                 </select>
               </label>
@@ -74,7 +74,7 @@ export default async function Listing({ params, searchParams }: Props) {
                 <label>
                   Examination
                   <select name="examination" defaultValue={p.examination}>
-                    <option value="">All examinations</option>
+                    <option value="">All Examinations</option>
                     {exams.map((x) => (
                       <option key={x.id} value={x.id}>
                         {x.title}
@@ -102,7 +102,7 @@ export default async function Listing({ params, searchParams }: Props) {
               </select>
             </label>
             <button className="button" type="submit">
-              Apply filters
+              Apply Filters
             </button>
           </form>
           <p className="result-count">
@@ -117,7 +117,7 @@ export default async function Listing({ params, searchParams }: Props) {
             </div>
           ) : (
             <Empty
-              title={p.q ? "No matching updates" : "No updates published yet"}
+              title={p.q ? "No Matching Updates" : "No Updates Published Yet"}
               text={
                 p.q
                   ? "Try a different search or adjust the filters."

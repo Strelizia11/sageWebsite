@@ -8,15 +8,15 @@ export default async function Contact() {
     <>
       <Heading
         eyebrow="LET’S CONNECT"
-        title="A conversation starts here"
+        title="A Conversation Starts Here"
         description="Find our official channels and get in touch with UDD-SAGE."
       />
       <section className="wrap section contact-grid">
         <div className="contact-intro">
           <h2>
-            We’re part of
+            We’re Part of
             <br />
-            your community.
+            Your Community.
           </h2>
           <p>
             For organization inquiries, announcements, and activities, reach us
@@ -26,7 +26,7 @@ export default async function Contact() {
         <div className="contact-details">
           <div>
             <Mail />
-            <h3>Official email</h3>
+            <h3>Official Email</h3>
             {s.email ? (
               <a href={`mailto:${s.email}`}>{String(s.email)}</a>
             ) : (
@@ -35,19 +35,19 @@ export default async function Contact() {
           </div>
           <div>
             <MapPin />
-            <h3>Find us</h3>
+            <h3>Find Us</h3>
             <p>{String(s.location || "Universidad de Dagupan")}</p>
           </div>
           {!!s.phone && (
             <div>
               <Phone />
-              <h3>Contact number</h3>
+              <h3>Contact Number</h3>
               <p>{String(s.phone)}</p>
             </div>
           )}
           <div>
             <ArrowUpRight />
-            <h3>Follow our community</h3>
+            <h3>Follow Our Community</h3>
             {s.social_url ? (
               <a
                 href={String(s.social_url)}

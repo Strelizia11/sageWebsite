@@ -62,7 +62,7 @@ export function Editor({
       <div className="section-title">
         <div>
           <p className="eyebrow">{config.label}</p>
-          <h1>{record ? "Edit record" : "Create a record"}</h1>
+          <h1>{record ? "Edit Record" : "Create a Record"}</h1>
         </div>
         <Link className="text-link" href={`/admin/${table}`}>
           ← Back to list
@@ -189,7 +189,9 @@ export function Editor({
                         <option value="">Select…</option>
                         {field.options?.map((x) => (
                           <option key={x} value={x}>
-                            {x.replace("_", " ")}
+                            {x
+                              .replace("_", "-")
+                              .replace(/(^|-)[a-z]/g, (c) => c.toUpperCase())}
                           </option>
                         ))}
                         {fieldChoices(field, {
@@ -235,7 +237,7 @@ export function Editor({
         </div>
         {allowAttachments && (
           <section className="attachment-editor">
-            <h2>{table === "activities" ? "Photo gallery" : "Attachments"}</h2>
+            <h2>{table === "activities" ? "Photo Gallery" : "Attachments"}</h2>
             <p className="help">
               Upload files in the{" "}
               <Link href="/admin/media" target="_blank">
@@ -259,7 +261,7 @@ export function Editor({
                     setDirty(true);
                   }}
                 >
-                  <option value="">Select file…</option>
+                  <option value="">Select File…</option>
                   {availableMedia
                     .filter((m) =>
                       table === "results"
@@ -349,10 +351,10 @@ export function Editor({
               }
             }}
           >
-            {refreshing ? "Refreshing…" : "Refresh available files"}
+            {refreshing ? "Refreshing…" : "Refresh Available Files"}
           </button>
           <button className="button" disabled={busy}>
-            {busy ? "Saving…" : "Save changes"}
+            {busy ? "Saving…" : "Save Changes"}
           </button>
           {record?.slug && (
             <Link
@@ -360,10 +362,10 @@ export function Editor({
               target="_blank"
               href={`/admin/${table}/${record.id}/preview`}
             >
-              Preview saved version ↗
+              Preview Saved Version ↗
             </Link>
           )}
-          <span className="help">{dirty ? "Unsaved changes" : ""}</span>
+          <span className="help">{dirty ? "Unsaved Changes" : ""}</span>
           {record && table !== "site_settings" && (
             <button
               className="button danger-button"

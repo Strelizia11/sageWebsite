@@ -101,7 +101,7 @@ export function Header({ logo = "/udd-sage-logo.png" }: { logo?: string }) {
           aria-current={current("/contact")}
           onClick={() => setOpen(false)}
         >
-          Contact us <ArrowUpRight size={15} />
+          Contact Us <ArrowUpRight size={15} />
         </Link>
       </nav>
     </header>

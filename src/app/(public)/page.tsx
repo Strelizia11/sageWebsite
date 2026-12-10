@@ -120,7 +120,7 @@ export default async function Home() {
           <div className="glance">
             <Link className="glance-tile tile-exam" href={examHref}>
               <span className="eyebrow">Next Examination</span>
-              <strong>{exam ? exam.title : "No examination scheduled yet"}</strong>
+              <strong>{exam ? exam.title : "No Examination Scheduled Yet"}</strong>
               {exam?.starts_at && (
                 <span className="glance-meta">
                   <time dateTime={exam.starts_at}>
@@ -135,7 +135,7 @@ export default async function Home() {
               href={result ? `/results/${result.slug}` : "/results"}
             >
               <span className="eyebrow">Latest Results</span>
-              <strong>{result ? result.title : "No results published yet"}</strong>
+              <strong>{result ? result.title : "No Results Published Yet"}</strong>
               {result?.published_at && (
                 <span className="glance-meta">
                   Published{" "}
@@ -150,7 +150,7 @@ export default async function Home() {
               href={activity ? `/activities/${activity.slug}` : "/activities"}
             >
               <span className="eyebrow">Next Activity</span>
-              <strong>{activity ? activity.title : "No upcoming activities"}</strong>
+              <strong>{activity ? activity.title : "No Upcoming Activities"}</strong>
               {activity?.starts_at && (
                 <span className="glance-meta">
                   <time dateTime={activity.starts_at}>

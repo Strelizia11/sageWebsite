@@ -71,7 +71,7 @@ export default async function ModulePage({
                 </span>
               )}
               {!!record.cancelled && (
-                <strong className="error-text">Cancelled examination</strong>
+                <strong className="error-text">Cancelled Examination</strong>
               )}
             </div>
           )}
@@ -98,7 +98,7 @@ export default async function ModulePage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {a.caption || "View attachment"} ↗
+                {a.caption || "View Attachment"} ↗
               </a>
             </p>
           ))}
@@ -190,7 +190,7 @@ export default async function ModulePage({
           <label>
             Visibility
             <select name="status" defaultValue={p.status}>
-              <option value="">All statuses</option>
+              <option value="">All Statuses</option>
               <option value="draft">Draft</option>
               <option value="published">Published</option>
               <option value="archived">Archived</option>
@@ -201,7 +201,7 @@ export default async function ModulePage({
           <label>
             Type
             <select name="type" defaultValue={p.type}>
-              <option value="">All updates</option>
+              <option value="">All Updates</option>
               <option value="news">News</option>
               <option value="announcement">Announcements</option>
             </select>
@@ -214,7 +214,7 @@ export default async function ModulePage({
             <tr>
               <th>Record</th>
               <th>Status</th>
-              <th>Last updated</th>
+              <th>Last Updated</th>
               <th />
             </tr>
           </thead>
@@ -226,7 +226,7 @@ export default async function ModulePage({
                 </td>
                 <td>
                   <span className={`badge ${r.status || ""}`}>
-                    {r.status || "Active"}
+                    {r.status ? r.status[0].toUpperCase() + r.status.slice(1) : "Active"}
                   </span>
                 </td>
                 <td>

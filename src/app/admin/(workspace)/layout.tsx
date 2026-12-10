@@ -29,15 +29,15 @@ export default async function Workspace({
               {value.label}
             </Link>
           ))}
-          <Link href="/admin/media">Media library</Link>
-          <Link href="/">↗ Public website</Link>
+          <Link href="/admin/media">Media Library</Link>
+          <Link href="/">↗ Public Website</Link>
         </nav>
       </aside>
       <div className="admin-main">
         <div className="admin-top">
           <span>{email}</span>
           <form action={signOut}>
-            <button className="button secondary-button">Sign out</button>
+            <button className="button secondary-button">Sign Out</button>
           </form>
         </div>
         <main id="main" className="admin-content">

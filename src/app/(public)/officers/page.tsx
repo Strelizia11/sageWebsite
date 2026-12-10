@@ -1,7 +1,7 @@
 import { rows, type Params } from "@/lib/data";
 import { Heading } from "@/components/ui";
 import { positions, committees } from "@/lib/domain";
-export const metadata = { title: "Officers & committees" };
+export const metadata = { title: "Officers & Committees" };
 export default async function Officers({
   searchParams,
 }: {
@@ -32,16 +32,16 @@ export default async function Officers({
     <>
       <Heading
         eyebrow="LEADERSHIP IN SERVICE"
-        title="The people behind the purpose"
+        title="The People Behind the Purpose"
         description="Meet our core officers and the four committees that bring SAGE together."
       />
       <section className="wrap section">
         <div className="section-title">
-          <h2>Core officers</h2>
+          <h2>Core Officers</h2>
           {terms.length > 0 ? (
             <form className="inline-form">
               <label>
-                Academic term
+                Academic Term
                 <select name="term" defaultValue={term?.id}>
                   {terms.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -53,7 +53,7 @@ export default async function Officers({
               <button className="button">View</button>
             </form>
           ) : (
-            <span className="pill">Academic term to be announced</span>
+            <span className="pill">Academic Term to Be Announced</span>
           )}
         </div>
         <div className="people-grid officers-grid">
@@ -70,7 +70,7 @@ export default async function Officers({
                   </div>
                 )}
                 <p className="eyebrow">{title}</p>
-                <h3>{p?.name || "Position vacant"}</h3>
+                <h3>{p?.name || "Position Vacant"}</h3>
                 <p>{String(p?.bio || "")}</p>
               </div>
             );
@@ -80,7 +80,7 @@ export default async function Officers({
       <section className="committee-band">
         <div className="wrap section">
           <p className="eyebrow">WORKING TOGETHER</p>
-          <h2>Our committees</h2>
+          <h2>Our Committees</h2>
           <div className="committee-grid">
             {committees.map(({ id, position, name }, i) => {
               const head = person(position);
@@ -100,9 +100,9 @@ export default async function Officers({
                   <h3>{name}</h3>
                   <dl>
                     <dt>COMMITTEE HEAD</dt>
-                    <dd>{head?.name || "Position vacant"}</dd>
+                    <dd>{head?.name || "Position Vacant"}</dd>
                     <dt>ASSISTANT HEAD</dt>
-                    <dd>{co?.name || "Position vacant"}</dd>
+                    <dd>{co?.name || "Position Vacant"}</dd>
                   </dl>
                 </div>
               );

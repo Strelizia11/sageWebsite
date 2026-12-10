@@ -169,10 +169,10 @@ export type Field = {
 };
 const content: Field[] = [
   { key: "title", label: "Title", required: true },
-  { key: "slug", label: "URL slug", required: true },
-  { key: "excerpt", label: "Short introduction", type: "textarea" },
-  { key: "body", label: "Content (Markdown supported)", type: "textarea" },
-  { key: "cover_id", label: "Cover image", type: "media" },
+  { key: "slug", label: "URL Slug", required: true },
+  { key: "excerpt", label: "Short Introduction", type: "textarea" },
+  { key: "body", label: "Content (Markdown Supported)", type: "textarea" },
+  { key: "cover_id", label: "Cover Image", type: "media" },
   {
     key: "status",
     label: "Visibility",
@@ -182,7 +182,7 @@ const content: Field[] = [
 ];
 export const modules: Record<Table, { label: string; fields: Field[] }> = {
   posts: {
-    label: "News & announcements",
+    label: "News & Announcements",
     fields: [
       ...content,
       {
@@ -191,8 +191,8 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
         type: "select",
         options: ["news", "announcement"],
       },
-      { key: "featured", label: "Feature on homepage", type: "checkbox" },
-      { key: "important", label: "Important announcement", type: "checkbox" },
+      { key: "featured", label: "Feature on Homepage", type: "checkbox" },
+      { key: "important", label: "Important Announcement", type: "checkbox" },
     ],
   },
   examinations: {
@@ -201,7 +201,7 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
       ...content,
       {
         key: "starts_at",
-        label: "Examination date and time (Manila)",
+        label: "Examination Date and Time (Manila)",
         type: "datetime-local",
       },
       { key: "venue", label: "Venue" },
@@ -224,7 +224,7 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
     ],
   },
   activities: {
-    label: "Activities & events",
+    label: "Activities & Events",
     fields: [
       ...content,
       { key: "starts_at", label: "Starts (Manila)", type: "datetime-local" },
@@ -236,8 +236,8 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
   people: {
     label: "Members",
     fields: [
-      { key: "name", label: "Full name", required: true },
-      { key: "bio", label: "Short profile", type: "textarea" },
+      { key: "name", label: "Full Name", required: true },
+      { key: "bio", label: "Short Profile", type: "textarea" },
       {
         key: "message",
         label:
@@ -245,8 +245,8 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
         type: "textarea",
       },
       { key: "department", label: "Department" },
-      { key: "batch", label: "Year / batch" },
-      { key: "photo_id", label: "Profile photo", type: "media" },
+      { key: "batch", label: "Year / Batch" },
+      { key: "photo_id", label: "Profile Photo", type: "media" },
       {
         key: "status",
         label: "Visibility",
@@ -256,9 +256,13 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
     ],
   },
   academic_terms: {
-    label: "Academic terms",
+    label: "Academic Terms",
     fields: [
-      { key: "school_year", label: "School year (e.g. 2026–2027)", required: true },
+      {
+        key: "school_year",
+        label: "School Year (e.g. 2026–2027)",
+        required: true,
+      },
       {
         key: "semester",
         label: "Semester (1 = 1st, 2 = 2nd)",
@@ -266,13 +270,13 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
         options: ["1", "2"],
         required: true,
       },
-      { key: "starts_on", label: "Start date", type: "date", required: true },
-      { key: "ends_on", label: "End date", type: "date", required: true },
-      { key: "is_current", label: "Current term", type: "checkbox" },
+      { key: "starts_on", label: "Start Date", type: "date", required: true },
+      { key: "ends_on", label: "End Date", type: "date", required: true },
+      { key: "is_current", label: "Current Term", type: "checkbox" },
     ],
   },
   scholar_renewals: {
-    label: "Scholar renewals",
+    label: "Scholar Renewals",
     fields: [
       {
         key: "term_id",
@@ -283,7 +287,7 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
       },
       {
         key: "person_id",
-        label: "Scholar (not renewed for a term = not a member that term)",
+        label: "Scholar (Not Renewed for a Term = Not a Member That Term)",
         type: "select",
         relation: "people",
         required: true,
@@ -291,7 +295,7 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
     ],
   },
   officer_assignments: {
-    label: "Core officers",
+    label: "Core Officers",
     fields: [
       {
         key: "term_id",
@@ -342,17 +346,17 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
       },
       {
         key: "role",
-        label: "Role (head is derived from VP)",
+        label: "Role (Head Is Derived from VP)",
         type: "select",
         options: ["member", "co_head"],
       },
     ],
   },
   site_settings: {
-    label: "Organization & contact",
+    label: "Organization & Contact",
     fields: [
-      { key: "name", label: "Full organization name", required: true },
-      { key: "logo_id", label: "Organization logo", type: "media" },
+      { key: "name", label: "Full Organization Name", required: true },
+      { key: "logo_id", label: "Organization Logo", type: "media" },
       ...[
         "introduction",
         "background",
@@ -365,18 +369,18 @@ export const modules: Record<Table, { label: string; fields: Field[] }> = {
         label: key[0].toUpperCase() + key.slice(1),
         type: "textarea" as const,
       })),
-      { key: "email", label: "Official email", type: "email" },
-      { key: "phone", label: "Contact number" },
+      { key: "email", label: "Official Email", type: "email" },
+      { key: "phone", label: "Contact Number" },
       { key: "location", label: "Location" },
-      { key: "social_url", label: "Primary social page URL" },
+      { key: "social_url", label: "Primary Social Page URL" },
       {
         key: "social_links",
-        label: "Additional social links (one Label | https://url per line)",
+        label: "Additional Social Links (One Label | https://url per Line)",
         type: "textarea",
       },
       {
         key: "quick_links",
-        label: "Homepage quick links (one Label | https://url per line)",
+        label: "Homepage Quick Links (One Label | https://url per Line)",
         type: "textarea",
       },
     ],

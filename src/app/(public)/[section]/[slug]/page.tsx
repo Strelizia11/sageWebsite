@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: Props) {
   const { section, slug } = await params;
   const cfg = publicModules[section as keyof typeof publicModules];
   const item = cfg ? await detail(cfg.table, slug) : null;
-  return { title: item?.title || "Not found", description: item?.excerpt };
+  return { title: item?.title || "Not Found", description: item?.excerpt };
 }
 export default async function Article({ params }: Props) {
   const { section, slug } = await params;
@@ -44,8 +44,8 @@ export default async function Article({ params }: Props) {
           <section className="event-info">
             <strong>
               {section === "results"
-                ? "Related examination"
-                : "Published results"}
+                ? "Related Examination"
+                : "Published Results"}
             </strong>
             {linked.map((x) => (
               <Link
@@ -91,8 +91,8 @@ export default async function Article({ params }: Props) {
           <section>
             <h2>
               {section === "activities"
-                ? "In pictures"
-                : "Downloads & attachments"}
+                ? "In Pictures"
+                : "Downloads & Attachments"}
             </h2>
             <div className="attachment-grid">
               {media.map((a) =>
@@ -118,8 +118,8 @@ export default async function Article({ params }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    ↓ {a.caption || a.media_assets?.name || "Download file"}{" "}
-                    <small>PDF document</small>
+                    ↓ {a.caption || a.media_assets?.name || "Download File"}{" "}
+                    <small>PDF Document</small>
                   </a>
                 ),
               )}

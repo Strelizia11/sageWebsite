@@ -23,7 +23,7 @@ export function ScheduleNotice() {
         aria-labelledby="schedule-title"
         aria-describedby="schedule-description"
       >
-        <h2 id="schedule-title">No schedule announced yet</h2>
+        <h2 id="schedule-title">No Schedule Announced Yet</h2>
         <p id="schedule-description">Please check back soon.</p>
         <form method="dialog">
           <button className="button" autoFocus>

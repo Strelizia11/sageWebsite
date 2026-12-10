@@ -20,10 +20,10 @@ export function AuthForm({
       <p className="eyebrow">UDD-SAGE ADMINISTRATION</p>
       <h2>
         {recovery
-          ? "Set a new password"
+          ? "Set a New Password"
           : forgot
-            ? "Reset your password"
-            : "Welcome back."}
+            ? "Reset Your Password"
+            : "Welcome Back."}
       </h2>
       <p className="muted">
         {recovery
@@ -76,7 +76,7 @@ export function AuthForm({
       >
         {!recovery && (
           <label>
-            Email address
+            Email Address
             <input type="email" name="email" autoComplete="email" required />
           </label>
         )}
@@ -96,10 +96,10 @@ export function AuthForm({
           {busy
             ? "Please wait…"
             : recovery
-              ? "Update password"
+              ? "Update Password"
               : forgot
-                ? "Send recovery email"
-                : "Sign in →"}
+                ? "Send Recovery Email"
+                : "Sign In →"}
         </button>
       </form>
       {!recovery && (
@@ -111,11 +111,11 @@ export function AuthForm({
             setSuccess("");
           }}
         >
-          {forgot ? "Back to sign in" : "Forgot password?"}
+          {forgot ? "Back to Sign In" : "Forgot Password?"}
         </button>
       )}
       <Link href={recovery ? "/admin" : "/"}>
-        ← {recovery ? "Back to dashboard" : "Back to public website"}
+        ← {recovery ? "Back to Dashboard" : "Back to Public Website"}
       </Link>
     </div>
   );

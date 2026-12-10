@@ -1,7 +1,7 @@
 import { list, rows, type Params } from "@/lib/data";
 import { Heading, Empty, Pagination } from "@/components/ui";
 import { positions, committees } from "@/lib/domain";
-export const metadata = { title: "Member directory" };
+export const metadata = { title: "Member Directory" };
 export default async function Members({
   searchParams,
 }: {
@@ -19,7 +19,7 @@ export default async function Members({
     <>
       <Heading
         eyebrow="OUR COMMUNITY"
-        title="The scholars of SAGE"
+        title="The Scholars of SAGE"
         description="Many talents. Shared aspirations. Meet the people who make our community."
       />
       <section className="wrap section">
@@ -33,13 +33,13 @@ export default async function Members({
             <input name="department" defaultValue={p.department} />
           </label>
           <label>
-            Year / batch
+            Year / Batch
             <input name="batch" defaultValue={p.batch} />
           </label>
           <label>
             Committee
             <select name="committee" defaultValue={p.committee}>
-              <option value="">All committees</option>
+              <option value="">All Committees</option>
               {committees.map((x) => (
                 <option key={x.id} value={x.id}>
                   {x.name}
@@ -50,7 +50,7 @@ export default async function Members({
           <label>
             Directory
             <select name="archive" defaultValue={p.archive || "false"}>
-              <option value="false">Current members</option>
+              <option value="false">Current Members</option>
               <option value="true">Archive</option>
             </select>
           </label>
@@ -100,7 +100,7 @@ export default async function Members({
           </div>
         ) : (
           <Empty
-            title="Meet our community soon"
+            title="Meet Our Community Soon"
             text="Published member profiles will appear in this directory."
           />
         )}

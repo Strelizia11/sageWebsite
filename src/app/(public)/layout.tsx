@@ -32,15 +32,15 @@ export default async function PublicLayout({
           </div>
           <div>
             <p className="eyebrow">EXPLORE</p>
-            <Link href="/about">Our organization</Link>
-            <Link href="/officers">Our leadership</Link>
-            <Link href="/members">Our community</Link>
+            <Link href="/about">Our Organization</Link>
+            <Link href="/officers">Our Leadership</Link>
+            <Link href="/members">Our Community</Link>
           </div>
           <div>
             <p className="eyebrow">STAY CONNECTED</p>
-            <Link href="/news">News & announcements</Link>
-            <Link href="/contact">Contact us</Link>
-            <Link href="/admin">Administrator sign in</Link>
+            <Link href="/news">News & Announcements</Link>
+            <Link href="/contact">Contact Us</Link>
+            <Link href="/admin">Administrator Sign In</Link>
           </div>
         </div>
         <div className="wrap footer-bottom">

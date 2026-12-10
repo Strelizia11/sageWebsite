@@ -11,7 +11,7 @@ export function MediaLibrary({ assets }: { assets: Row[] }) {
     [error, setError] = useState("");
   return (
     <>
-      <h1>Media library</h1>
+      <h1>Media Library</h1>
       <p className="muted">
         JPEG, PNG or WebP up to 5 MB. PDF documents up to 20 MB.
       </p>
@@ -53,7 +53,7 @@ export function MediaLibrary({ assets }: { assets: Row[] }) {
             });
             const p = await preparation.json();
             if (!preparation.ok) throw new Error(p.error);
-            setMessage("Uploading file…");
+            setMessage("Uploading File…");
             const { error } = await browserDB()
               .storage.from("sage-media")
               .uploadToSignedUrl(p.path, p.token, file, {
@@ -85,7 +85,7 @@ export function MediaLibrary({ assets }: { assets: Row[] }) {
         }}
       >
         <label className="search-label">
-          Choose file
+          Choose File
           <input
             type="file"
             name="file"
@@ -94,11 +94,11 @@ export function MediaLibrary({ assets }: { assets: Row[] }) {
           />
         </label>
         <label className="search-label">
-          Image description / alt text
+          Image Description / Alt Text
           <input name="alt" maxLength={500} />
         </label>
         <button disabled={busy} className="button">
-          {busy ? "Uploading…" : "Upload file"}
+          {busy ? "Uploading…" : "Upload File"}
         </button>
       </form>
       <p className="help">
@@ -135,7 +135,7 @@ export function MediaLibrary({ assets }: { assets: Row[] }) {
                 else router.refresh();
               }}
             >
-              Delete file
+              Delete File
             </button>
           </div>
         ))}

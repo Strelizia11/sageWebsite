@@ -107,7 +107,7 @@ export type Row = {
 export const publicModules = {
   news: {
     table: "posts",
-    label: "News & announcements",
+    label: "News & Announcements",
     eyebrow: "THE SAGE JOURNAL",
     description:
       "Stories, official announcements, and updates from our community.",
@@ -121,14 +121,14 @@ export const publicModules = {
   },
   results: {
     table: "results",
-    label: "Examination results",
+    label: "Examination Results",
     eyebrow: "YOUR NEXT CHAPTER",
     description:
       "Official result announcements and downloadable files, in one place.",
   },
   activities: {
     table: "activities",
-    label: "Activities & events",
+    label: "Activities & Events",
     eyebrow: "LIFE AT SAGE",
     description: "Come together. Get involved. Make a difference.",
   },

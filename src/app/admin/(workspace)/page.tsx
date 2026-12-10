@@ -45,7 +45,7 @@ export default async function Dashboard() {
   return (
     <>
       <p className="eyebrow">YOUR PUBLISHING WORKSPACE</p>
-      <h1>Welcome to your dashboard.</h1>
+      <h1>Welcome to Your Dashboard.</h1>
       <p className="muted">
         Keep your community informed, connected, and ready for what’s next.
       </p>
@@ -58,7 +58,7 @@ export default async function Dashboard() {
           </Link>
         ))}
         <Link className="admin-card" href="/admin/site_settings">
-          <h3>Organization details</h3>
+          <h3>Organization Details</h3>
           <p>
             Update your introduction, About page, contact channels and useful
             links.
@@ -66,7 +66,7 @@ export default async function Dashboard() {
         </Link>
       </div>
       <section className="section">
-        <h2>Recently updated</h2>
+        <h2>Recently Updated</h2>
         <div className="table-scroll">
           <table>
             <thead>

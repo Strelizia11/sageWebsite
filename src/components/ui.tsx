@@ -23,7 +23,7 @@ export function Heading({
   );
 }
 export function Empty({
-  title = "Updates are on the way",
+  title = "Updates Are on the Way",
   text = "Official information will appear here once published.",
 }: {
   title?: string;
@@ -70,11 +70,11 @@ export function Card({ item, section }: { item: Row; section: string }) {
         </div>
         <h3>{item.title}</h3>
         {!!item.cancelled && (
-          <p className="error-text">Cancelled examination</p>
+          <p className="error-text">Cancelled Examination</p>
         )}
         <p>{item.excerpt}</p>
         <span className="text-link">
-          Read more <ArrowUpRight size={16} />
+          Read More <ArrowUpRight size={16} />
         </span>
       </div>
     </Link>
