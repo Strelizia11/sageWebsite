@@ -1,6 +1,7 @@
 begin;
 insert into academic_terms(id,name,starts_on,ends_on,is_current) values ('10000000-0000-0000-0000-000000000001','2026–2027','2026-06-01','2027-05-31',true);
 insert into people(id,name,status) values('20000000-0000-0000-0000-000000000001','First scholar','published'),('20000000-0000-0000-0000-000000000002','Second scholar','published');
+insert into scholar_renewals(person_id,term_id) select id,'10000000-0000-0000-0000-000000000001' from people;
 insert into officer_assignments(person_id,term_id,position_id) values('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',5);
 do $$begin
  begin insert into committee_memberships(person_id,term_id,committee_id,role) values('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',1,'co_head'); raise exception 'Conflicting co-head accepted';exception when raise_exception then if SQLERRM<>'Head and co-head must be different people' then raise;end if;end;

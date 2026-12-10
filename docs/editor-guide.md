@@ -5,10 +5,11 @@ Sign in at `/admin/login` with your provisioned administrator account.
 ## First-time content
 
 1. Open **Organization & contact** and enter approved introduction, background, mission, vision, objectives and contacts. The supplied logo is used automatically; a library image can replace it.
-2. Create an **Academic term** and designate it current.
+2. Create an **Academic term** for the semester (school year plus 1st or 2nd semester; two terms per school year) and designate it current.
 3. Add people under **Members**, upload their photos and publish their profiles.
-4. Assign the eight **Core officers** for that term.
-5. Under **Committees**, assign one co-head (shown on the site as Assistant Head) and any members. The corresponding VP automatically appears as the head. A head cannot also be that committee's co-head.
+4. Under **Scholar renewals**, add every scholar whose scholarship was renewed for the term. Only renewed scholars appear as current members and can be assigned offices or committee seats; a scholar who is not renewed is terminated from the organization for that term and moves to the member archive.
+5. Assign the eight **Core officers** for that term.
+6. Under **Committees**, assign one co-head (shown on the site as Assistant Head) and any members. The corresponding VP automatically appears as the head. A head cannot also be that committee's co-head.
 
 Vacant positions stay visible as vacant. Changing the current term preserves historical assignments. A member with historical references cannot be deleted; use archived status instead.
 

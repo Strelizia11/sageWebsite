@@ -13,6 +13,7 @@ insert into public.academic_terms(id,name,starts_on,ends_on,is_current) values
  ('20000000-0000-0000-0000-000000000001','Current','2026-06-01','2027-05-31',true),
  ('20000000-0000-0000-0000-000000000002','Past','2025-06-01','2026-05-31',false),
  ('20000000-0000-0000-0000-000000000003','Next','2027-06-01','2028-05-31',false);
+insert into public.scholar_renewals(person_id,term_id) select p.id,t.id from public.people p,public.academic_terms t;
 insert into public.officer_assignments(person_id,term_id,position_id) values
  ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',2),
  ('10000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000002',1);
